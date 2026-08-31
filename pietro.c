@@ -125,7 +125,8 @@ void main(void) {
 	//INIT GAME
 	game_start_timer();
 	//INIT NIRVANA
-	NIRVANAP_tiles(_btiles);
+	extern unsigned char btiles[];
+	NIRVANAP_tiles(btiles);
 	NIRVANAP_start();
 
 	frame_time = zx_clock();

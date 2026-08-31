@@ -1,1512 +1,1511 @@
-1     0000              MODULE globals_c
-2     0000              LINE -1, "globals.c"
--1    0000              
-0     0000              
-1     0000              ;--------------------------------------------------------
-2     0000              ; File Created by SDCC : free open source ANSI-C Compiler
-3     0000              ; Version 3.6.5 #9958 (Mac OS X i386)
-4     0000              ;--------------------------------------------------------
-5     0000              ; Processed by Z88DK
-6     0000              ;--------------------------------------------------------
-7     0000              
-8     0000              	EXTERN __divschar
-9     0000              	EXTERN __divschar_callee
-10    0000              	EXTERN __divsint
-11    0000              	EXTERN __divsint_callee
-12    0000              	EXTERN __divslong
-13    0000              	EXTERN __divslong_callee
-14    0000              	EXTERN __divslonglong
-15    0000              	EXTERN __divslonglong_callee
-16    0000              	EXTERN __divsuchar
-17    0000              	EXTERN __divsuchar_callee
-18    0000              	EXTERN __divuchar
-19    0000              	EXTERN __divuchar_callee
-20    0000              	EXTERN __divuint
-21    0000              	EXTERN __divuint_callee
-22    0000              	EXTERN __divulong
-23    0000              	EXTERN __divulong_callee
-24    0000              	EXTERN __divulonglong
-25    0000              	EXTERN __divulonglong_callee
-26    0000              	EXTERN __divuschar
-27    0000              	EXTERN __divuschar_callee
-28    0000              	EXTERN __modschar
-29    0000              	EXTERN __modschar_callee
-30    0000              	EXTERN __modsint
-31    0000              	EXTERN __modsint_callee
-32    0000              	EXTERN __modslong
-33    0000              	EXTERN __modslong_callee
-34    0000              	EXTERN __modslonglong
-35    0000              	EXTERN __modslonglong_callee
-36    0000              	EXTERN __modsuchar
-37    0000              	EXTERN __modsuchar_callee
-38    0000              	EXTERN __moduchar
-39    0000              	EXTERN __moduchar_callee
-40    0000              	EXTERN __moduint
-41    0000              	EXTERN __moduint_callee
-42    0000              	EXTERN __modulong
-43    0000              	EXTERN __modulong_callee
-44    0000              	EXTERN __modulonglong
-45    0000              	EXTERN __modulonglong_callee
-46    0000              	EXTERN __moduschar
-47    0000              	EXTERN __moduschar_callee
-48    0000              	EXTERN __mulint
-49    0000              	EXTERN __mulint_callee
-50    0000              	EXTERN __mullong
-51    0000              	EXTERN __mullong_callee
-52    0000              	EXTERN __mullonglong
-53    0000              	EXTERN __mullonglong_callee
-54    0000              	EXTERN __mulschar
-55    0000              	EXTERN __mulschar_callee
-56    0000              	EXTERN __mulsuchar
-57    0000              	EXTERN __mulsuchar_callee
-58    0000              	EXTERN __muluschar
-59    0000              	EXTERN __muluschar_callee
-60    0000              	EXTERN __rlslonglong
-61    0000              	EXTERN __rlslonglong_callee
-62    0000              	EXTERN __rlulonglong
-63    0000              	EXTERN __rlulonglong_callee
-64    0000              	EXTERN __rrslonglong
-65    0000              	EXTERN __rrslonglong_callee
-66    0000              	EXTERN __rrulonglong
-67    0000              	EXTERN __rrulonglong_callee
-68    0000              	EXTERN ___sdcc_call_hl
-69    0000              	EXTERN ___sdcc_call_iy
-70    0000              	EXTERN ___sdcc_enter_ix
-71    0000              	EXTERN _banked_call
-72    0000              	EXTERN _banked_ret
-73    0000              	EXTERN ___fs2schar
-74    0000              	EXTERN ___fs2schar_callee
-75    0000              	EXTERN ___fs2sint
-76    0000              	EXTERN ___fs2sint_callee
-77    0000              	EXTERN ___fs2slong
-78    0000              	EXTERN ___fs2slong_callee
-79    0000              	EXTERN ___fs2slonglong
-80    0000              	EXTERN ___fs2slonglong_callee
-81    0000              	EXTERN ___fs2uchar
-82    0000              	EXTERN ___fs2uchar_callee
-83    0000              	EXTERN ___fs2uint
-84    0000              	EXTERN ___fs2uint_callee
-85    0000              	EXTERN ___fs2ulong
-86    0000              	EXTERN ___fs2ulong_callee
-87    0000              	EXTERN ___fs2ulonglong
-88    0000              	EXTERN ___fs2ulonglong_callee
-89    0000              	EXTERN ___fsadd
-90    0000              	EXTERN ___fsadd_callee
-91    0000              	EXTERN ___fsdiv
-92    0000              	EXTERN ___fsdiv_callee
-93    0000              	EXTERN ___fseq
-94    0000              	EXTERN ___fseq_callee
-95    0000              	EXTERN ___fsgt
-96    0000              	EXTERN ___fsgt_callee
-97    0000              	EXTERN ___fslt
-98    0000              	EXTERN ___fslt_callee
-99    0000              	EXTERN ___fsmul
-100   0000              	EXTERN ___fsmul_callee
-101   0000              	EXTERN ___fsneq
-102   0000              	EXTERN ___fsneq_callee
-103   0000              	EXTERN ___fssub
-104   0000              	EXTERN ___fssub_callee
-105   0000              	EXTERN ___schar2fs
-106   0000              	EXTERN ___schar2fs_callee
-107   0000              	EXTERN ___sint2fs
-108   0000              	EXTERN ___sint2fs_callee
-109   0000              	EXTERN ___slong2fs
-110   0000              	EXTERN ___slong2fs_callee
-111   0000              	EXTERN ___slonglong2fs
-112   0000              	EXTERN ___slonglong2fs_callee
-113   0000              	EXTERN ___uchar2fs
-114   0000              	EXTERN ___uchar2fs_callee
-115   0000              	EXTERN ___uint2fs
-116   0000              	EXTERN ___uint2fs_callee
-117   0000              	EXTERN ___ulong2fs
-118   0000              	EXTERN ___ulong2fs_callee
-119   0000              	EXTERN ___ulonglong2fs
-120   0000              	EXTERN ___ulonglong2fs_callee
-121   0000              	EXTERN ____sdcc_2_copy_src_mhl_dst_deix
-122   0000              	EXTERN ____sdcc_2_copy_src_mhl_dst_bcix
-123   0000              	EXTERN ____sdcc_4_copy_src_mhl_dst_deix
-124   0000              	EXTERN ____sdcc_4_copy_src_mhl_dst_bcix
-125   0000              	EXTERN ____sdcc_4_copy_src_mhl_dst_mbc
-126   0000              	EXTERN ____sdcc_4_ldi_nosave_bc
-127   0000              	EXTERN ____sdcc_4_ldi_save_bc
-128   0000              	EXTERN ____sdcc_4_push_hlix
-129   0000              	EXTERN ____sdcc_4_push_mhl
-130   0000              	EXTERN ____sdcc_lib_setmem_hl
-131   0000              	EXTERN ____sdcc_ll_add_de_bc_hl
-132   0000              	EXTERN ____sdcc_ll_add_de_bc_hlix
-133   0000              	EXTERN ____sdcc_ll_add_de_hlix_bc
-134   0000              	EXTERN ____sdcc_ll_add_de_hlix_bcix
-135   0000              	EXTERN ____sdcc_ll_add_deix_bc_hl
-136   0000              	EXTERN ____sdcc_ll_add_deix_hlix
-137   0000              	EXTERN ____sdcc_ll_add_hlix_bc_deix
-138   0000              	EXTERN ____sdcc_ll_add_hlix_deix_bc
-139   0000              	EXTERN ____sdcc_ll_add_hlix_deix_bcix
-140   0000              	EXTERN ____sdcc_ll_asr_hlix_a
-141   0000              	EXTERN ____sdcc_ll_asr_mbc_a
-142   0000              	EXTERN ____sdcc_ll_copy_src_de_dst_hlix
-143   0000              	EXTERN ____sdcc_ll_copy_src_de_dst_hlsp
-144   0000              	EXTERN ____sdcc_ll_copy_src_deix_dst_hl
-145   0000              	EXTERN ____sdcc_ll_copy_src_deix_dst_hlix
-146   0000              	EXTERN ____sdcc_ll_copy_src_deixm_dst_hlsp
-147   0000              	EXTERN ____sdcc_ll_copy_src_desp_dst_hlsp
-148   0000              	EXTERN ____sdcc_ll_copy_src_hl_dst_de
-149   0000              	EXTERN ____sdcc_ll_copy_src_hlsp_dst_de
-150   0000              	EXTERN ____sdcc_ll_copy_src_hlsp_dst_deixm
-151   0000              	EXTERN ____sdcc_ll_lsl_hlix_a
-152   0000              	EXTERN ____sdcc_ll_lsl_mbc_a
-153   0000              	EXTERN ____sdcc_ll_lsr_hlix_a
-154   0000              	EXTERN ____sdcc_ll_lsr_mbc_a
-155   0000              	EXTERN ____sdcc_ll_push_hlix
-156   0000              	EXTERN ____sdcc_ll_push_mhl
-157   0000              	EXTERN ____sdcc_ll_sub_de_bc_hl
-158   0000              	EXTERN ____sdcc_ll_sub_de_bc_hlix
-159   0000              	EXTERN ____sdcc_ll_sub_de_hlix_bc
-160   0000              	EXTERN ____sdcc_ll_sub_de_hlix_bcix
-161   0000              	EXTERN ____sdcc_ll_sub_deix_bc_hl
-162   0000              	EXTERN ____sdcc_ll_sub_deix_hlix
-163   0000              	EXTERN ____sdcc_ll_sub_hlix_bc_deix
-164   0000              	EXTERN ____sdcc_ll_sub_hlix_deix_bc
-165   0000              	EXTERN ____sdcc_ll_sub_hlix_deix_bcix
-166   0000              	EXTERN ____sdcc_load_debc_deix
-167   0000              	EXTERN ____sdcc_load_dehl_deix
-168   0000              	EXTERN ____sdcc_load_debc_mhl
-169   0000              	EXTERN ____sdcc_load_hlde_mhl
-170   0000              	EXTERN ____sdcc_store_dehl_bcix
-171   0000              	EXTERN ____sdcc_store_debc_hlix
-172   0000              	EXTERN ____sdcc_store_debc_mhl
-173   0000              	EXTERN ____sdcc_cpu_pop_ei
-174   0000              	EXTERN ____sdcc_cpu_pop_ei_jp
-175   0000              	EXTERN ____sdcc_cpu_push_di
-176   0000              	EXTERN ____sdcc_outi
-177   0000              	EXTERN ____sdcc_outi_128
-178   0000              	EXTERN ____sdcc_outi_256
-179   0000              	EXTERN ____sdcc_ldi
-180   0000              	EXTERN ____sdcc_ldi_128
-181   0000              	EXTERN ____sdcc_ldi_256
-182   0000              	EXTERN ____sdcc_4_copy_srcd_hlix_dst_deix
-183   0000              	EXTERN ____sdcc_4_and_src_mbc_mhl_dst_deix
-184   0000              	EXTERN ____sdcc_4_or_src_mbc_mhl_dst_deix
-185   0000              	EXTERN ____sdcc_4_xor_src_mbc_mhl_dst_deix
-186   0000              	EXTERN ____sdcc_4_or_src_dehl_dst_bcix
-187   0000              	EXTERN ____sdcc_4_xor_src_dehl_dst_bcix
-188   0000              	EXTERN ____sdcc_4_and_src_dehl_dst_bcix
-189   0000              	EXTERN ____sdcc_4_xor_src_mbc_mhl_dst_debc
-190   0000              	EXTERN ____sdcc_4_or_src_mbc_mhl_dst_debc
-191   0000              	EXTERN ____sdcc_4_and_src_mbc_mhl_dst_debc
-192   0000              	EXTERN ____sdcc_4_cpl_src_mhl_dst_debc
-193   0000              	EXTERN ____sdcc_4_xor_src_debc_mhl_dst_debc
-194   0000              	EXTERN ____sdcc_4_or_src_debc_mhl_dst_debc
-195   0000              	EXTERN ____sdcc_4_and_src_debc_mhl_dst_debc
-196   0000              	EXTERN ____sdcc_4_and_src_debc_hlix_dst_debc
-197   0000              	EXTERN ____sdcc_4_or_src_debc_hlix_dst_debc
-198   0000              	EXTERN ____sdcc_4_xor_src_debc_hlix_dst_debc
-199   0000              
-200   0000              ;--------------------------------------------------------
-201   0000              ; Public variables in this module
-202   0000              ;--------------------------------------------------------
-203   0000              	GLOBAL _fix_1
-204   0000              	GLOBAL _hall_valids
-205   0000              	GLOBAL _control_method
-206   0000              	GLOBAL _initials
-207   0000              	GLOBAL _hof
-208   0000              	GLOBAL _sprite_speed
-209   0000              	GLOBAL _lvl_1
-210   0000              	GLOBAL _phases
-211   0000              	GLOBAL _joynames
-212   0000              	GLOBAL _sprite_speed_alt
-213   0000              	GLOBAL _score_osd_tile
-214   0000              	GLOBAL _score_osd_update_time
-215   0000              	GLOBAL _score_osd_col
-216   0000              	GLOBAL _score_osd_lin
-217   0000              	GLOBAL _screen_ink
-218   0000              	GLOBAL _screen_paper
-219   0000              	GLOBAL _phase_bonus_total
-220   0000              	GLOBAL _phase_angry
-221   0000              	GLOBAL _phase_curr
-222   0000              	GLOBAL _phase_end
-223   0000              	GLOBAL _phase_coins
-224   0000              	GLOBAL _phase_pop
-225   0000              	GLOBAL _phase_tot
-226   0000              	GLOBAL _phase_left
-227   0000              	GLOBAL _phase_quota
-228   0000              	GLOBAL _game_score_top
-229   0000              	GLOBAL _game_menu_sel
-230   0000              	GLOBAL _game_type
-231   0000              	GLOBAL _game_osd
-232   0000              	GLOBAL _game_bonus
-233   0000              	GLOBAL _spr_water_time
-234   0000              	GLOBAL _spr_water_clear
-235   0000              	GLOBAL _game_time_fireball_start
-236   0000              	GLOBAL _game_time_flipped
-237   0000              	GLOBAL _game_lives
-238   0000              	GLOBAL _game_over
-239   0000              	GLOBAL _game_sound
-240   0000              	GLOBAL _game_debug
-241   0000              	GLOBAL _game_inmune
-242   0000              	GLOBAL _game_god_mode
-243   0000              	GLOBAL _game_start_phase
-244   0000              	GLOBAL _game_two_player
-245   0000              	GLOBAL _game_brick_tile
-246   0000              	GLOBAL _game_pow
-247   0000              	GLOBAL _game_ugly_fix_cnt
-248   0000              	GLOBAL _game_ugly_back
-249   0000              	GLOBAL _spr_count
-250   0000              	GLOBAL _osd_show_time
-251   0000              	GLOBAL _osd_update_time
-252   0000              	GLOBAL _frame_time
-253   0000              	GLOBAL _entry_time
-254   0000              	GLOBAL _curr_time
-255   0000              	GLOBAL _s_state
-256   0000              	GLOBAL _attrib_hl
-257   0000              	GLOBAL _attrib
-258   0000              	GLOBAL _zx_val_asm
-259   0000              	GLOBAL _enemies
-260   0000              	GLOBAL _tmp_ui
-261   0000              	GLOBAL _tmp_sc
-262   0000              	GLOBAL _tmp_uc
-263   0000              	GLOBAL _tmp1
-264   0000              	GLOBAL _tmp0
-265   0000              	GLOBAL _tmp
-266   0000              	GLOBAL _index1
-267   0000              	GLOBAL _loop_count
-268   0000              	GLOBAL _sprite_lin_inc_mul
-269   0000              	GLOBAL _s_col1
-270   0000              	GLOBAL _s_col0
-271   0000              	GLOBAL _s_lin1
-272   0000              	GLOBAL _s_lin0
-273   0000              	GLOBAL _s_tile1
-274   0000              	GLOBAL _s_tile0
-275   0000              	GLOBAL _hit_count
-276   0000              	GLOBAL _tile_offset_other_player
-277   0000              	GLOBAL _tile_offset
-278   0000              	GLOBAL _sprite
-279   0000              	GLOBAL _sprite_other_player
-280   0000              	GLOBAL _index_player
-281   0000              	GLOBAL _player_joy
-282   0000              	GLOBAL _player_next_extra
-283   0000              	GLOBAL _player_score
-284   0000              	GLOBAL _sliding
-285   0000              	GLOBAL _player_jump_c
-286   0000              	GLOBAL _hit_col
-287   0000              	GLOBAL _hit_lin
-288   0000              	GLOBAL _jump_lin
-289   0000              	GLOBAL _last_time
-290   0000              	GLOBAL _spr_timer
-291   0000              	GLOBAL _colint
-292   0000              	GLOBAL _col
-293   0000              	GLOBAL _lin
-294   0000              	GLOBAL _tile
-295   0000              	GLOBAL _state_a
-296   0000              	GLOBAL _state
-297   0000              	GLOBAL _class
-298   0000              	GLOBAL _tbuffer
-299   0000              	GLOBAL _dirs
-300   0000              	GLOBAL _k2
-301   0000              	GLOBAL _k1
-302   0000              	GLOBAL _joyfunc2
-303   0000              	GLOBAL _joyfunc1
-304   0000              	GLOBAL _spec128
-305   0000              ;--------------------------------------------------------
-306   0000              ; Externals used
-307   0000              ;--------------------------------------------------------
-308   0000              	GLOBAL _in_mouse_kempston_wheel_delta
-309   0000              	GLOBAL _in_mouse_kempston_wheel
-310   0000              	GLOBAL _in_mouse_kempston_callee
-311   0000              	GLOBAL _in_mouse_kempston
-312   0000              	GLOBAL _in_mouse_kempston_setpos_callee
-313   0000              	GLOBAL _in_mouse_kempston_setpos
-314   0000              	GLOBAL _in_mouse_kempston_reset
-315   0000              	GLOBAL _in_mouse_kempston_init
-316   0000              	GLOBAL _in_mouse_amx_wheel_delta
-317   0000              	GLOBAL _in_mouse_amx_wheel
-318   0000              	GLOBAL _in_mouse_amx_callee
-319   0000              	GLOBAL _in_mouse_amx
-320   0000              	GLOBAL _in_mouse_amx_setpos_callee
-321   0000              	GLOBAL _in_mouse_amx_setpos
-322   0000              	GLOBAL _in_mouse_amx_reset
-323   0000              	GLOBAL _in_mouse_amx_init_callee
-324   0000              	GLOBAL _in_mouse_amx_init
-325   0000              	GLOBAL _in_stick_sinclair2
-326   0000              	GLOBAL _in_stick_sinclair1
-327   0000              	GLOBAL _in_stick_kempston
-328   0000              	GLOBAL _in_stick_fuller
-329   0000              	GLOBAL _in_stick_cursor
-330   0000              	GLOBAL _in_stick_keyboard_fastcall
-331   0000              	GLOBAL _in_stick_keyboard
-332   0000              	GLOBAL _in_wait_nokey
-333   0000              	GLOBAL _in_wait_key
-334   0000              	GLOBAL _in_test_key
-335   0000              	GLOBAL _in_pause_fastcall
-336   0000              	GLOBAL _in_pause
-337   0000              	GLOBAL _in_key_scancode_fastcall
-338   0000              	GLOBAL _in_key_scancode
-339   0000              	GLOBAL _in_key_pressed_fastcall
-340   0000              	GLOBAL _in_key_pressed
-341   0000              	GLOBAL _in_inkey
-342   0000              	GLOBAL _btiles
-343   0000              ;--------------------------------------------------------
-344   0000              ; special function registers
-345   0000              ;--------------------------------------------------------
-346   0000              ;--------------------------------------------------------
-347   0000              ; ram data
-348   0000              ;--------------------------------------------------------
-349   0000              	SECTION bss_compiler
-350   0000              _spec128:
-351   0000  00          	DEFS 1
-352   0001              _joyfunc1:
-353   0001  00 00       	DEFS 2
-354   0003              _joyfunc2:
-355   0003  00 00       	DEFS 2
-356   0005              _k1:
-357   0005  00 00 00 00 00 00 00 00 00 00 
-                        	DEFS 10
-358   000F              _k2:
-359   000F  00 00 00 00 00 00 00 00 00 00 
-                        	DEFS 10
-360   0019              _dirs:
-361   0019  00          	DEFS 1
-362   001A              _tbuffer:
-363   001A  00 00 00 00 00 00 00 
-                        	DEFS 7
-364   0021              _class:
-365   0021  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-366   0029              _state:
-367   0029  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-368   0031              _state_a:
-369   0031  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-370   0039              _tile:
-371   0039  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-372   0041              _lin:
-373   0041  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-374   0049              _col:
-375   0049  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-376   0051              _colint:
-377   0051  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-378   0059              _spr_timer:
-379   0059  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
-                        	DEFS 16
-380   0069              _last_time:
-381   0069  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
-                        	DEFS 16
-382   0079              _jump_lin:
-383   0079  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-384   0081              _hit_lin:
-385   0081  00 00       	DEFS 2
-386   0083              _hit_col:
-387   0083  00 00       	DEFS 2
-388   0085              _player_jump_c:
-389   0085  00 00       	DEFS 2
-390   0087              _sliding:
-391   0087  00 00       	DEFS 2
-392   0089              _player_score:
-393   0089  00 00 00 00 	DEFS 4
-394   008D              _player_next_extra:
-395   008D  00 00 00 00 	DEFS 4
-396   0091              _player_joy:
-397   0091  00 00 00 00 	DEFS 4
-398   0095              _index_player:
-399   0095  00          	DEFS 1
-400   0096              _sprite_other_player:
-401   0096  00          	DEFS 1
-402   0097              _sprite:
-403   0097  00          	DEFS 1
-404   0098              _tile_offset:
-405   0098  00          	DEFS 1
-406   0099              _tile_offset_other_player:
-407   0099  00          	DEFS 1
-408   009A              _hit_count:
-409   009A  00          	DEFS 1
-410   009B              _s_tile0:
-411   009B  00          	DEFS 1
-412   009C              _s_tile1:
-413   009C  00          	DEFS 1
-414   009D              _s_lin0:
-415   009D  00          	DEFS 1
-416   009E              _s_lin1:
-417   009E  00          	DEFS 1
-418   009F              _s_col0:
-419   009F  00          	DEFS 1
-420   00A0              _s_col1:
-421   00A0  00          	DEFS 1
-422   00A1              _sprite_lin_inc_mul:
-423   00A1  00          	DEFS 1
-424   00A2              _loop_count:
-425   00A2  00 00       	DEFS 2
-426   00A4              _index1:
-427   00A4  00 00       	DEFS 2
-428   00A6              _tmp:
-429   00A6  00          	DEFS 1
-430   00A7              _tmp0:
-431   00A7  00          	DEFS 1
-432   00A8              _tmp1:
-433   00A8  00          	DEFS 1
-434   00A9              _tmp_uc:
-435   00A9  00          	DEFS 1
-436   00AA              _tmp_sc:
-437   00AA  00          	DEFS 1
-438   00AB              _tmp_ui:
-439   00AB  00 00       	DEFS 2
-440   00AD              _enemies:
-441   00AD  00          	DEFS 1
-442   00AE              _zx_val_asm:
-443   00AE  00          	DEFS 1
-444   00AF              _attrib:
-445   00AF  00 00 00 00 	DEFS 4
-446   00B3              _attrib_hl:
-447   00B3  00 00 00 00 	DEFS 4
-448   00B7              _s_state:
-449   00B7  00          	DEFS 1
-450   00B8              _curr_time:
-451   00B8  00 00       	DEFS 2
-452   00BA              _entry_time:
-453   00BA  00 00       	DEFS 2
-454   00BC              _frame_time:
-455   00BC  00 00       	DEFS 2
-456   00BE              _osd_update_time:
-457   00BE  00 00       	DEFS 2
-458   00C0              _osd_show_time:
-459   00C0  00 00       	DEFS 2
-460   00C2              _spr_count:
-461   00C2  00          	DEFS 1
-462   00C3              _game_ugly_back:
-463   00C3  00          	DEFS 1
-464   00C4              _game_ugly_fix_cnt:
-465   00C4  00          	DEFS 1
-466   00C5              _game_pow:
-467   00C5  00          	DEFS 1
-468   00C6              _game_brick_tile:
-469   00C6  00          	DEFS 1
-470   00C7              _game_two_player:
-471   00C7  00          	DEFS 1
-472   00C8              _game_start_phase:
-473   00C8  00          	DEFS 1
-474   00C9              _game_god_mode:
-475   00C9  00          	DEFS 1
-476   00CA              _game_inmune:
-477   00CA  00          	DEFS 1
-478   00CB              _game_debug:
-479   00CB  00          	DEFS 1
-480   00CC              _game_sound:
-481   00CC  00          	DEFS 1
-482   00CD              _game_over:
-483   00CD  00          	DEFS 1
-484   00CE              _game_lives:
-485   00CE  00 00       	DEFS 2
-486   00D0              _game_time_flipped:
-487   00D0  00 00       	DEFS 2
-488   00D2              _game_time_fireball_start:
-489   00D2  00 00       	DEFS 2
-490   00D4              _spr_water_clear:
-491   00D4  00          	DEFS 1
-492   00D5              _spr_water_time:
-493   00D5  00 00       	DEFS 2
-494   00D7              _game_bonus:
-495   00D7  00          	DEFS 1
-496   00D8              _game_osd:
-497   00D8  00          	DEFS 1
-498   00D9              _game_type:
-499   00D9  00          	DEFS 1
-500   00DA              _game_menu_sel:
-501   00DA  00          	DEFS 1
-502   00DB              _game_score_top:
-503   00DB  00 00       	DEFS 2
-504   00DD              _phase_quota:
-505   00DD  00 00 00    	DEFS 3
-506   00E0              _phase_left:
-507   00E0  00          	DEFS 1
-508   00E1              _phase_tot:
-509   00E1  00          	DEFS 1
-510   00E2              _phase_pop:
-511   00E2  00          	DEFS 1
-512   00E3              _phase_coins:
-513   00E3  00          	DEFS 1
-514   00E4              _phase_end:
-515   00E4  00          	DEFS 1
-516   00E5              _phase_curr:
-517   00E5  00          	DEFS 1
-518   00E6              _phase_angry:
-519   00E6  00          	DEFS 1
-520   00E7              _phase_bonus_total:
-521   00E7  00 00       	DEFS 2
-522   00E9              _screen_paper:
-523   00E9  00          	DEFS 1
-524   00EA              _screen_ink:
-525   00EA  00          	DEFS 1
-526   00EB              _score_osd_lin:
-527   00EB  00 00       	DEFS 2
-528   00ED              _score_osd_col:
-529   00ED  00 00       	DEFS 2
-530   00EF              _score_osd_update_time:
-531   00EF  00 00 00 00 	DEFS 4
-532   00F3              _score_osd_tile:
-533   00F3  00 00 00 00 	DEFS 4
-534   00F7              _sprite_speed_alt:
-535   00F7  00 00 00 00 00 00 00 00 
-                        	DEFS 8
-536   00FF              ;--------------------------------------------------------
-537   00FF              ; ram data
-538   00FF              ;--------------------------------------------------------
-539   00FF              
-540   00FF              IF 0
-541   00FF              
-542   00FF              ; .area _INITIALIZED removed by z88dk
-543   00FF              
-544   00FF              _joynames:
-545   00FF              	DEFS 14
-546   00FF              _phases:
-547   00FF              	DEFS 128
-548   00FF              _lvl_1:
-549   00FF              	DEFS 672
-550   00FF              _sprite_speed:
-551   00FF              	DEFS 17
-552   00FF              _hof:
-553   00FF              	DEFS 60
-554   00FF              _initials:
-555   00FF              	DEFS 8
-556   00FF              
-557   00FF              ENDIF
-558   00FF              
-559   00FF              ;--------------------------------------------------------
-560   00FF              ; absolute external ram data
-561   00FF              ;--------------------------------------------------------
-562   00FF              	SECTION IGNORE
-563   0000              ;--------------------------------------------------------
-564   0000              ; global & static initialisations
-565   0000              ;--------------------------------------------------------
-566   0000              	SECTION code_crt_init
-567   0000              ;--------------------------------------------------------
-568   0000              ; Home
-569   0000              ;--------------------------------------------------------
-570   0000              	SECTION IGNORE
-571   0000              ;--------------------------------------------------------
-572   0000              ; code
-573   0000              ;--------------------------------------------------------
-574   0000              	SECTION rodata_compiler
-575   0000              _control_method:
-576   0000  00 00       	DEFW _in_stick_sinclair1
-577   0002  00 00       	DEFW _in_stick_sinclair2
-578   0004  00 00       	DEFW _in_stick_keyboard
-579   0006  00 00       	DEFW _in_stick_keyboard
-580   0008  00 00       	DEFW _in_stick_kempston
-581   000A  00 00       	DEFW _in_stick_cursor
-582   000C  00 00       	DEFW _in_stick_fuller
-583   000E              _hall_valids:
-584   000E  01          	DEFB 0x01
-585   000F  41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 
-      002F  36 37 38 39 2E 7E 20 7B 
-                        	DEFM "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.~ {"
-586   0037  00          	DEFB 0x00
-587   0038              _fix_1:
-588   0038  CC 00       	DEFW +0x00cc
-589   003A  D2 00       	DEFW +0x00d2
-590   003C  6A 01       	DEFW +0x016a
-591   003E  74 01       	DEFW +0x0174
-592   0040  80 01       	DEFW +0x0180
-593   0042  82 01       	DEFW +0x0182
-594   0044  9C 01       	DEFW +0x019c
-595   0046  9E 01       	DEFW +0x019e
-596   0048  0A 02       	DEFW +0x020a
-597   004A  14 02       	DEFW +0x0214
-598   004C              	SECTION rodata_compiler
-599   004C              ___str_0:
-600   004C  53 4A 31    	DEFM "SJ1"
-601   004F  00          	DEFB 0x00
-602   0050              	SECTION rodata_compiler
-603   0050              ___str_1:
-604   0050  53 4A 32    	DEFM "SJ2"
-605   0053  00          	DEFB 0x00
-606   0054              	SECTION rodata_compiler
-607   0054              ___str_2:
-608   0054  4B 42 31    	DEFM "KB1"
-609   0057  00          	DEFB 0x00
-610   0058              	SECTION rodata_compiler
-611   0058              ___str_3:
-612   0058  4B 42 32    	DEFM "KB2"
-613   005B  00          	DEFB 0x00
-614   005C              	SECTION rodata_compiler
-615   005C              ___str_4:
-616   005C  4B 45 4D    	DEFM "KEM"
-617   005F  00          	DEFB 0x00
-618   0060              	SECTION rodata_compiler
-619   0060              ___str_5:
-620   0060  43 55 52    	DEFM "CUR"
-621   0063  00          	DEFB 0x00
-622   0064              	SECTION rodata_compiler
-623   0064              ___str_6:
-624   0064  46 55 4C    	DEFM "FUL"
-625   0067  00          	DEFB 0x00
-626   0068              	SECTION data_compiler
-627   0000              _joynames:
-628   0000  4C 00       	DEFW ___str_0
-629   0002  50 00       	DEFW ___str_1
-630   0004  54 00       	DEFW ___str_2
-631   0006  58 00       	DEFW ___str_3
-632   0008  5C 00       	DEFW ___str_4
-633   000A  60 00       	DEFW ___str_5
-634   000C  64 00       	DEFW ___str_6
-635   000E              _phases:
-636   000E  03          	DEFB +0x03	; 3
-637   000F  00          	DEFB +0x00	; 0
-638   0010  00          	DEFB +0x00	; 0
-639   0011  87          	DEFB +0x87	; 135
-640   0012  05          	DEFB +0x05	; 5
-641   0013  00          	DEFB +0x00	; 0
-642   0014  00          	DEFB +0x00	; 0
-643   0015  87          	DEFB +0x87	; 135
-644   0016  00          	DEFB +0x00	; 0
-645   0017  00          	DEFB +0x00	; 0
-646   0018  00          	DEFB +0x00	; 0
-647   0019  88          	DEFB +0x88	; 136
-648   001A  00          	DEFB +0x00	; 0
-649   001B  04          	DEFB +0x04	; 4
-650   001C  00          	DEFB +0x00	; 0
-651   001D  89          	DEFB +0x89	; 137
-652   001E  02          	DEFB +0x02	; 2
-653   001F  04          	DEFB +0x04	; 4
-654   0020  00          	DEFB +0x00	; 0
-655   0021  89          	DEFB +0x89	; 137
-656   0022  00          	DEFB +0x00	; 0
-657   0023  00          	DEFB +0x00	; 0
-658   0024  04          	DEFB +0x04	; 4
-659   0025  8A          	DEFB +0x8a	; 138
-660   0026  00          	DEFB +0x00	; 0
-661   0027  02          	DEFB +0x02	; 2
-662   0028  03          	DEFB +0x03	; 3
-663   0029  8A          	DEFB +0x8a	; 138
-664   002A  00          	DEFB +0x00	; 0
-665   002B  00          	DEFB +0x00	; 0
-666   002C  00          	DEFB +0x00	; 0
-667   002D  8B          	DEFB +0x8b	; 139
-668   002E  04          	DEFB +0x04	; 4
-669   002F  00          	DEFB +0x00	; 0
-670   0030  01          	DEFB +0x01	; 1
-671   0031  88          	DEFB +0x88	; 136
-672   0032  00          	DEFB +0x00	; 0
-673   0033  04          	DEFB +0x04	; 4
-674   0034  01          	DEFB +0x01	; 1
-675   0035  87          	DEFB +0x87	; 135
-676   0036  00          	DEFB +0x00	; 0
-677   0037  04          	DEFB +0x04	; 4
-678   0038  02          	DEFB +0x02	; 2
-679   0039  88          	DEFB +0x88	; 136
-680   003A  00          	DEFB +0x00	; 0
-681   003B  02          	DEFB +0x02	; 2
-682   003C  03          	DEFB +0x03	; 3
-683   003D  89          	DEFB +0x89	; 137
-684   003E  00          	DEFB +0x00	; 0
-685   003F  00          	DEFB +0x00	; 0
-686   0040  00          	DEFB +0x00	; 0
-687   0041  87          	DEFB +0x87	; 135
-688   0042  08          	DEFB +0x08	; 8
-689   0043  00          	DEFB +0x00	; 0
-690   0044  00          	DEFB +0x00	; 0
-691   0045  88          	DEFB +0x88	; 136
-692   0046  00          	DEFB +0x00	; 0
-693   0047  08          	DEFB +0x08	; 8
-694   0048  00          	DEFB +0x00	; 0
-695   0049  89          	DEFB +0x89	; 137
-696   004A  00          	DEFB +0x00	; 0
-697   004B  00          	DEFB +0x00	; 0
-698   004C  08          	DEFB +0x08	; 8
-699   004D  87          	DEFB +0x87	; 135
-700   004E  04          	DEFB +0x04	; 4
-701   004F  04          	DEFB +0x04	; 4
-702   0050  02          	DEFB +0x02	; 2
-703   0051  88          	DEFB +0x88	; 136
-704   0052  00          	DEFB +0x00	; 0
-705   0053  00          	DEFB +0x00	; 0
-706   0054  00          	DEFB +0x00	; 0
-707   0055  8B          	DEFB +0x8b	; 139
-708   0056  08          	DEFB +0x08	; 8
-709   0057  02          	DEFB +0x02	; 2
-710   0058  00          	DEFB +0x00	; 0
-711   0059  87          	DEFB +0x87	; 135
-712   005A  00          	DEFB +0x00	; 0
-713   005B  06          	DEFB +0x06	; 6
-714   005C  03          	DEFB +0x03	; 3
-715   005D  88          	DEFB +0x88	; 136
-716   005E  00          	DEFB +0x00	; 0
-717   005F  02          	DEFB +0x02	; 2
-718   0060  04          	DEFB +0x04	; 4
-719   0061  89          	DEFB +0x89	; 137
-720   0062  02          	DEFB +0x02	; 2
-721   0063  02          	DEFB +0x02	; 2
-722   0064  06          	DEFB +0x06	; 6
-723   0065  87          	DEFB +0x87	; 135
-724   0066  00          	DEFB +0x00	; 0
-725   0067  00          	DEFB +0x00	; 0
-726   0068  00          	DEFB +0x00	; 0
-727   0069  88          	DEFB +0x88	; 136
-728   006A  06          	DEFB +0x06	; 6
-729   006B  04          	DEFB +0x04	; 4
-730   006C  00          	DEFB +0x00	; 0
-731   006D  89          	DEFB +0x89	; 137
-732   006E  06          	DEFB +0x06	; 6
-733   006F  04          	DEFB +0x04	; 4
-734   0070  02          	DEFB +0x02	; 2
-735   0071  8B          	DEFB +0x8b	; 139
-736   0072  06          	DEFB +0x06	; 6
-737   0073  04          	DEFB +0x04	; 4
-738   0074  04          	DEFB +0x04	; 4
-739   0075  8B          	DEFB +0x8b	; 139
-740   0076  06          	DEFB +0x06	; 6
-741   0077  04          	DEFB +0x04	; 4
-742   0078  06          	DEFB +0x06	; 6
-743   0079  8B          	DEFB +0x8b	; 139
-744   007A  00          	DEFB +0x00	; 0
-745   007B  00          	DEFB +0x00	; 0
-746   007C  00          	DEFB +0x00	; 0
-747   007D  8B          	DEFB +0x8b	; 139
-748   007E  04          	DEFB +0x04	; 4
-749   007F  04          	DEFB +0x04	; 4
-750   0080  04          	DEFB +0x04	; 4
-751   0081  8B          	DEFB +0x8b	; 139
-752   0082  08          	DEFB +0x08	; 8
-753   0083  08          	DEFB +0x08	; 8
-754   0084  08          	DEFB +0x08	; 8
-755   0085  8B          	DEFB +0x8b	; 139
-756   0086  0C          	DEFB +0x0c	; 12
-757   0087  0C          	DEFB +0x0c	; 12
-758   0088  0C          	DEFB +0x0c	; 12
-759   0089  8B          	DEFB +0x8b	; 139
-760   008A  10          	DEFB +0x10	; 16
-761   008B  10          	DEFB +0x10	; 16
-762   008C  10          	DEFB +0x10	; 16
-763   008D  8B          	DEFB +0x8b	; 139
-764   008E              _lvl_1:
-765   008E  A9          	DEFB +0xa9	; 169
-766   008F  A9          	DEFB +0xa9	; 169
-767   0090  A9          	DEFB +0xa9	; 169
-768   0091  A9          	DEFB +0xa9	; 169
-769   0092  A9          	DEFB +0xa9	; 169
-770   0093  A9          	DEFB +0xa9	; 169
-771   0094  A9          	DEFB +0xa9	; 169
-772   0095  A9          	DEFB +0xa9	; 169
-773   0096  A9          	DEFB +0xa9	; 169
-774   0097  A9          	DEFB +0xa9	; 169
-775   0098  A9          	DEFB +0xa9	; 169
-776   0099  A9          	DEFB +0xa9	; 169
-777   009A  A9          	DEFB +0xa9	; 169
-778   009B  A9          	DEFB +0xa9	; 169
-779   009C  A9          	DEFB +0xa9	; 169
-780   009D  A9          	DEFB +0xa9	; 169
-781   009E  A9          	DEFB +0xa9	; 169
-782   009F  A9          	DEFB +0xa9	; 169
-783   00A0  A9          	DEFB +0xa9	; 169
-784   00A1  A9          	DEFB +0xa9	; 169
-785   00A2  A9          	DEFB +0xa9	; 169
-786   00A3  A9          	DEFB +0xa9	; 169
-787   00A4  A9          	DEFB +0xa9	; 169
-788   00A5  A9          	DEFB +0xa9	; 169
-789   00A6  A9          	DEFB +0xa9	; 169
-790   00A7  A9          	DEFB +0xa9	; 169
-791   00A8  A9          	DEFB +0xa9	; 169
-792   00A9  A9          	DEFB +0xa9	; 169
-793   00AA  A9          	DEFB +0xa9	; 169
-794   00AB  A9          	DEFB +0xa9	; 169
-795   00AC  A9          	DEFB +0xa9	; 169
-796   00AD  A9          	DEFB +0xa9	; 169
-797   00AE  A9          	DEFB +0xa9	; 169
-798   00AF  A9          	DEFB +0xa9	; 169
-799   00B0  A9          	DEFB +0xa9	; 169
-800   00B1  A9          	DEFB +0xa9	; 169
-801   00B2  A9          	DEFB +0xa9	; 169
-802   00B3  A9          	DEFB +0xa9	; 169
-803   00B4  A9          	DEFB +0xa9	; 169
-804   00B5  A9          	DEFB +0xa9	; 169
-805   00B6  A9          	DEFB +0xa9	; 169
-806   00B7  A9          	DEFB +0xa9	; 169
-807   00B8  A9          	DEFB +0xa9	; 169
-808   00B9  A9          	DEFB +0xa9	; 169
-809   00BA  A9          	DEFB +0xa9	; 169
-810   00BB  A9          	DEFB +0xa9	; 169
-811   00BC  A9          	DEFB +0xa9	; 169
-812   00BD  A9          	DEFB +0xa9	; 169
-813   00BE  A9          	DEFB +0xa9	; 169
-814   00BF  A9          	DEFB +0xa9	; 169
-815   00C0  A9          	DEFB +0xa9	; 169
-816   00C1  A9          	DEFB +0xa9	; 169
-817   00C2  A9          	DEFB +0xa9	; 169
-818   00C3  A9          	DEFB +0xa9	; 169
-819   00C4  A9          	DEFB +0xa9	; 169
-820   00C5  A9          	DEFB +0xa9	; 169
-821   00C6  A9          	DEFB +0xa9	; 169
-822   00C7  A9          	DEFB +0xa9	; 169
-823   00C8  A9          	DEFB +0xa9	; 169
-824   00C9  A9          	DEFB +0xa9	; 169
-825   00CA  A9          	DEFB +0xa9	; 169
-826   00CB  A9          	DEFB +0xa9	; 169
-827   00CC  A9          	DEFB +0xa9	; 169
-828   00CD  A9          	DEFB +0xa9	; 169
-829   00CE  A5          	DEFB +0xa5	; 165
-830   00CF  A5          	DEFB +0xa5	; 165
-831   00D0  B3          	DEFB +0xb3	; 179
-832   00D1  B3          	DEFB +0xb3	; 179
-833   00D2  A9          	DEFB +0xa9	; 169
-834   00D3  A9          	DEFB +0xa9	; 169
-835   00D4  A9          	DEFB +0xa9	; 169
-836   00D5  A9          	DEFB +0xa9	; 169
-837   00D6  A9          	DEFB +0xa9	; 169
-838   00D7  A9          	DEFB +0xa9	; 169
-839   00D8  A9          	DEFB +0xa9	; 169
-840   00D9  A9          	DEFB +0xa9	; 169
-841   00DA  A9          	DEFB +0xa9	; 169
-842   00DB  A9          	DEFB +0xa9	; 169
-843   00DC  A9          	DEFB +0xa9	; 169
-844   00DD  A9          	DEFB +0xa9	; 169
-845   00DE  A9          	DEFB +0xa9	; 169
-846   00DF  A9          	DEFB +0xa9	; 169
-847   00E0  A9          	DEFB +0xa9	; 169
-848   00E1  A9          	DEFB +0xa9	; 169
-849   00E2  A9          	DEFB +0xa9	; 169
-850   00E3  A9          	DEFB +0xa9	; 169
-851   00E4  A9          	DEFB +0xa9	; 169
-852   00E5  A9          	DEFB +0xa9	; 169
-853   00E6  A9          	DEFB +0xa9	; 169
-854   00E7  A9          	DEFB +0xa9	; 169
-855   00E8  A9          	DEFB +0xa9	; 169
-856   00E9  A9          	DEFB +0xa9	; 169
-857   00EA  A7          	DEFB +0xa7	; 167
-858   00EB  A7          	DEFB +0xa7	; 167
-859   00EC  A6          	DEFB +0xa6	; 166
-860   00ED  A6          	DEFB +0xa6	; 166
-861   00EE  A5          	DEFB +0xa5	; 165
-862   00EF  A5          	DEFB +0xa5	; 165
-863   00F0  B3          	DEFB +0xb3	; 179
-864   00F1  B3          	DEFB +0xb3	; 179
-865   00F2  A9          	DEFB +0xa9	; 169
-866   00F3  A9          	DEFB +0xa9	; 169
-867   00F4  A9          	DEFB +0xa9	; 169
-868   00F5  A9          	DEFB +0xa9	; 169
-869   00F6  A9          	DEFB +0xa9	; 169
-870   00F7  A9          	DEFB +0xa9	; 169
-871   00F8  A9          	DEFB +0xa9	; 169
-872   00F9  A9          	DEFB +0xa9	; 169
-873   00FA  A9          	DEFB +0xa9	; 169
-874   00FB  A9          	DEFB +0xa9	; 169
-875   00FC  A9          	DEFB +0xa9	; 169
-876   00FD  A9          	DEFB +0xa9	; 169
-877   00FE  A9          	DEFB +0xa9	; 169
-878   00FF  A9          	DEFB +0xa9	; 169
-879   0100  A9          	DEFB +0xa9	; 169
-880   0101  A9          	DEFB +0xa9	; 169
-881   0102  A9          	DEFB +0xa9	; 169
-882   0103  A9          	DEFB +0xa9	; 169
-883   0104  A9          	DEFB +0xa9	; 169
-884   0105  A9          	DEFB +0xa9	; 169
-885   0106  A9          	DEFB +0xa9	; 169
-886   0107  A9          	DEFB +0xa9	; 169
-887   0108  A9          	DEFB +0xa9	; 169
-888   0109  A9          	DEFB +0xa9	; 169
-889   010A  A7          	DEFB +0xa7	; 167
-890   010B  A7          	DEFB +0xa7	; 167
-891   010C  A6          	DEFB +0xa6	; 166
-892   010D  A6          	DEFB +0xa6	; 166
-893   010E  B1          	DEFB +0xb1	; 177
-894   010F  B1          	DEFB +0xb1	; 177
-895   0110  A9          	DEFB +0xa9	; 169
-896   0111  A9          	DEFB +0xa9	; 169
-897   0112  A9          	DEFB +0xa9	; 169
-898   0113  A9          	DEFB +0xa9	; 169
-899   0114  A9          	DEFB +0xa9	; 169
-900   0115  A9          	DEFB +0xa9	; 169
-901   0116  A9          	DEFB +0xa9	; 169
-902   0117  A9          	DEFB +0xa9	; 169
-903   0118  A9          	DEFB +0xa9	; 169
-904   0119  A9          	DEFB +0xa9	; 169
-905   011A  A9          	DEFB +0xa9	; 169
-906   011B  A9          	DEFB +0xa9	; 169
-907   011C  A9          	DEFB +0xa9	; 169
-908   011D  A9          	DEFB +0xa9	; 169
-909   011E  A9          	DEFB +0xa9	; 169
-910   011F  A9          	DEFB +0xa9	; 169
-911   0120  A9          	DEFB +0xa9	; 169
-912   0121  A9          	DEFB +0xa9	; 169
-913   0122  A9          	DEFB +0xa9	; 169
-914   0123  A9          	DEFB +0xa9	; 169
-915   0124  A9          	DEFB +0xa9	; 169
-916   0125  A9          	DEFB +0xa9	; 169
-917   0126  A9          	DEFB +0xa9	; 169
-918   0127  A9          	DEFB +0xa9	; 169
-919   0128  A9          	DEFB +0xa9	; 169
-920   0129  A9          	DEFB +0xa9	; 169
-921   012A  A9          	DEFB +0xa9	; 169
-922   012B  A9          	DEFB +0xa9	; 169
-923   012C  B2          	DEFB +0xb2	; 178
-924   012D  B2          	DEFB +0xb2	; 178
-925   012E  B1          	DEFB +0xb1	; 177
-926   012F  B1          	DEFB +0xb1	; 177
-927   0130  A9          	DEFB +0xa9	; 169
-928   0131  A9          	DEFB +0xa9	; 169
-929   0132  A9          	DEFB +0xa9	; 169
-930   0133  A9          	DEFB +0xa9	; 169
-931   0134  A9          	DEFB +0xa9	; 169
-932   0135  A9          	DEFB +0xa9	; 169
-933   0136  A9          	DEFB +0xa9	; 169
-934   0137  A9          	DEFB +0xa9	; 169
-935   0138  A9          	DEFB +0xa9	; 169
-936   0139  A9          	DEFB +0xa9	; 169
-937   013A  A9          	DEFB +0xa9	; 169
-938   013B  A9          	DEFB +0xa9	; 169
-939   013C  A9          	DEFB +0xa9	; 169
-940   013D  A9          	DEFB +0xa9	; 169
-941   013E  A9          	DEFB +0xa9	; 169
-942   013F  A9          	DEFB +0xa9	; 169
-943   0140  A9          	DEFB +0xa9	; 169
-944   0141  A9          	DEFB +0xa9	; 169
-945   0142  A9          	DEFB +0xa9	; 169
-946   0143  A9          	DEFB +0xa9	; 169
-947   0144  A9          	DEFB +0xa9	; 169
-948   0145  A9          	DEFB +0xa9	; 169
-949   0146  A9          	DEFB +0xa9	; 169
-950   0147  A9          	DEFB +0xa9	; 169
-951   0148  A9          	DEFB +0xa9	; 169
-952   0149  A9          	DEFB +0xa9	; 169
-953   014A  A9          	DEFB +0xa9	; 169
-954   014B  A9          	DEFB +0xa9	; 169
-955   014C  B2          	DEFB +0xb2	; 178
-956   014D  B2          	DEFB +0xb2	; 178
-957   014E  84          	DEFB +0x84	; 132
-958   014F  84          	DEFB +0x84	; 132
-959   0150  84          	DEFB +0x84	; 132
-960   0151  84          	DEFB +0x84	; 132
-961   0152  84          	DEFB +0x84	; 132
-962   0153  84          	DEFB +0x84	; 132
-963   0154  84          	DEFB +0x84	; 132
-964   0155  84          	DEFB +0x84	; 132
-965   0156  84          	DEFB +0x84	; 132
-966   0157  84          	DEFB +0x84	; 132
-967   0158  84          	DEFB +0x84	; 132
-968   0159  84          	DEFB +0x84	; 132
-969   015A  84          	DEFB +0x84	; 132
-970   015B  84          	DEFB +0x84	; 132
-971   015C  A9          	DEFB +0xa9	; 169
-972   015D  A9          	DEFB +0xa9	; 169
-973   015E  A9          	DEFB +0xa9	; 169
-974   015F  A9          	DEFB +0xa9	; 169
-975   0160  84          	DEFB +0x84	; 132
-976   0161  84          	DEFB +0x84	; 132
-977   0162  84          	DEFB +0x84	; 132
-978   0163  84          	DEFB +0x84	; 132
-979   0164  84          	DEFB +0x84	; 132
-980   0165  84          	DEFB +0x84	; 132
-981   0166  84          	DEFB +0x84	; 132
-982   0167  84          	DEFB +0x84	; 132
-983   0168  84          	DEFB +0x84	; 132
-984   0169  84          	DEFB +0x84	; 132
-985   016A  84          	DEFB +0x84	; 132
-986   016B  84          	DEFB +0x84	; 132
-987   016C  84          	DEFB +0x84	; 132
-988   016D  84          	DEFB +0x84	; 132
-989   016E  A9          	DEFB +0xa9	; 169
-990   016F  A9          	DEFB +0xa9	; 169
-991   0170  A9          	DEFB +0xa9	; 169
-992   0171  A9          	DEFB +0xa9	; 169
-993   0172  A9          	DEFB +0xa9	; 169
-994   0173  A9          	DEFB +0xa9	; 169
-995   0174  A9          	DEFB +0xa9	; 169
-996   0175  A9          	DEFB +0xa9	; 169
-997   0176  A9          	DEFB +0xa9	; 169
-998   0177  A9          	DEFB +0xa9	; 169
-999   0178  A9          	DEFB +0xa9	; 169
-1000  0179  A9          	DEFB +0xa9	; 169
-1001  017A  A9          	DEFB +0xa9	; 169
-1002  017B  A9          	DEFB +0xa9	; 169
-1003  017C  A9          	DEFB +0xa9	; 169
-1004  017D  A9          	DEFB +0xa9	; 169
-1005  017E  A9          	DEFB +0xa9	; 169
-1006  017F  A9          	DEFB +0xa9	; 169
-1007  0180  A9          	DEFB +0xa9	; 169
-1008  0181  A9          	DEFB +0xa9	; 169
-1009  0182  A9          	DEFB +0xa9	; 169
-1010  0183  A9          	DEFB +0xa9	; 169
-1011  0184  A9          	DEFB +0xa9	; 169
-1012  0185  A9          	DEFB +0xa9	; 169
-1013  0186  A9          	DEFB +0xa9	; 169
-1014  0187  A9          	DEFB +0xa9	; 169
-1015  0188  A9          	DEFB +0xa9	; 169
-1016  0189  A9          	DEFB +0xa9	; 169
-1017  018A  A9          	DEFB +0xa9	; 169
-1018  018B  A9          	DEFB +0xa9	; 169
-1019  018C  A9          	DEFB +0xa9	; 169
-1020  018D  A9          	DEFB +0xa9	; 169
-1021  018E  A9          	DEFB +0xa9	; 169
-1022  018F  A9          	DEFB +0xa9	; 169
-1023  0190  A9          	DEFB +0xa9	; 169
-1024  0191  A9          	DEFB +0xa9	; 169
-1025  0192  A9          	DEFB +0xa9	; 169
-1026  0193  A9          	DEFB +0xa9	; 169
-1027  0194  A9          	DEFB +0xa9	; 169
-1028  0195  A9          	DEFB +0xa9	; 169
-1029  0196  A9          	DEFB +0xa9	; 169
-1030  0197  A9          	DEFB +0xa9	; 169
-1031  0198  A9          	DEFB +0xa9	; 169
-1032  0199  A9          	DEFB +0xa9	; 169
-1033  019A  A9          	DEFB +0xa9	; 169
-1034  019B  A9          	DEFB +0xa9	; 169
-1035  019C  A9          	DEFB +0xa9	; 169
-1036  019D  A9          	DEFB +0xa9	; 169
-1037  019E  A9          	DEFB +0xa9	; 169
-1038  019F  A9          	DEFB +0xa9	; 169
-1039  01A0  A9          	DEFB +0xa9	; 169
-1040  01A1  A9          	DEFB +0xa9	; 169
-1041  01A2  A9          	DEFB +0xa9	; 169
-1042  01A3  A9          	DEFB +0xa9	; 169
-1043  01A4  A9          	DEFB +0xa9	; 169
-1044  01A5  A9          	DEFB +0xa9	; 169
-1045  01A6  A9          	DEFB +0xa9	; 169
-1046  01A7  A9          	DEFB +0xa9	; 169
-1047  01A8  A9          	DEFB +0xa9	; 169
-1048  01A9  A9          	DEFB +0xa9	; 169
-1049  01AA  A9          	DEFB +0xa9	; 169
-1050  01AB  A9          	DEFB +0xa9	; 169
-1051  01AC  A9          	DEFB +0xa9	; 169
-1052  01AD  A9          	DEFB +0xa9	; 169
-1053  01AE  A9          	DEFB +0xa9	; 169
-1054  01AF  A9          	DEFB +0xa9	; 169
-1055  01B0  A9          	DEFB +0xa9	; 169
-1056  01B1  A9          	DEFB +0xa9	; 169
-1057  01B2  A9          	DEFB +0xa9	; 169
-1058  01B3  A9          	DEFB +0xa9	; 169
-1059  01B4  A9          	DEFB +0xa9	; 169
-1060  01B5  A9          	DEFB +0xa9	; 169
-1061  01B6  A9          	DEFB +0xa9	; 169
-1062  01B7  A9          	DEFB +0xa9	; 169
-1063  01B8  A9          	DEFB +0xa9	; 169
-1064  01B9  A9          	DEFB +0xa9	; 169
-1065  01BA  A9          	DEFB +0xa9	; 169
-1066  01BB  A9          	DEFB +0xa9	; 169
-1067  01BC  A9          	DEFB +0xa9	; 169
-1068  01BD  A9          	DEFB +0xa9	; 169
-1069  01BE  A9          	DEFB +0xa9	; 169
-1070  01BF  A9          	DEFB +0xa9	; 169
-1071  01C0  A9          	DEFB +0xa9	; 169
-1072  01C1  A9          	DEFB +0xa9	; 169
-1073  01C2  A9          	DEFB +0xa9	; 169
-1074  01C3  A9          	DEFB +0xa9	; 169
-1075  01C4  A9          	DEFB +0xa9	; 169
-1076  01C5  A9          	DEFB +0xa9	; 169
-1077  01C6  A9          	DEFB +0xa9	; 169
-1078  01C7  A9          	DEFB +0xa9	; 169
-1079  01C8  A9          	DEFB +0xa9	; 169
-1080  01C9  A9          	DEFB +0xa9	; 169
-1081  01CA  A9          	DEFB +0xa9	; 169
-1082  01CB  A9          	DEFB +0xa9	; 169
-1083  01CC  A9          	DEFB +0xa9	; 169
-1084  01CD  A9          	DEFB +0xa9	; 169
-1085  01CE  A9          	DEFB +0xa9	; 169
-1086  01CF  A9          	DEFB +0xa9	; 169
-1087  01D0  A9          	DEFB +0xa9	; 169
-1088  01D1  A9          	DEFB +0xa9	; 169
-1089  01D2  A9          	DEFB +0xa9	; 169
-1090  01D3  A9          	DEFB +0xa9	; 169
-1091  01D4  A9          	DEFB +0xa9	; 169
-1092  01D5  A9          	DEFB +0xa9	; 169
-1093  01D6  A9          	DEFB +0xa9	; 169
-1094  01D7  A9          	DEFB +0xa9	; 169
-1095  01D8  A9          	DEFB +0xa9	; 169
-1096  01D9  A9          	DEFB +0xa9	; 169
-1097  01DA  A9          	DEFB +0xa9	; 169
-1098  01DB  A9          	DEFB +0xa9	; 169
-1099  01DC  A9          	DEFB +0xa9	; 169
-1100  01DD  A9          	DEFB +0xa9	; 169
-1101  01DE  A9          	DEFB +0xa9	; 169
-1102  01DF  A9          	DEFB +0xa9	; 169
-1103  01E0  A9          	DEFB +0xa9	; 169
-1104  01E1  A9          	DEFB +0xa9	; 169
-1105  01E2  A9          	DEFB +0xa9	; 169
-1106  01E3  A9          	DEFB +0xa9	; 169
-1107  01E4  A9          	DEFB +0xa9	; 169
-1108  01E5  A9          	DEFB +0xa9	; 169
-1109  01E6  A9          	DEFB +0xa9	; 169
-1110  01E7  A9          	DEFB +0xa9	; 169
-1111  01E8  A9          	DEFB +0xa9	; 169
-1112  01E9  A9          	DEFB +0xa9	; 169
-1113  01EA  A9          	DEFB +0xa9	; 169
-1114  01EB  A9          	DEFB +0xa9	; 169
-1115  01EC  A9          	DEFB +0xa9	; 169
-1116  01ED  A9          	DEFB +0xa9	; 169
-1117  01EE  A9          	DEFB +0xa9	; 169
-1118  01EF  A9          	DEFB +0xa9	; 169
-1119  01F0  A9          	DEFB +0xa9	; 169
-1120  01F1  A9          	DEFB +0xa9	; 169
-1121  01F2  A9          	DEFB +0xa9	; 169
-1122  01F3  A9          	DEFB +0xa9	; 169
-1123  01F4  A9          	DEFB +0xa9	; 169
-1124  01F5  A9          	DEFB +0xa9	; 169
-1125  01F6  A9          	DEFB +0xa9	; 169
-1126  01F7  A9          	DEFB +0xa9	; 169
-1127  01F8  84          	DEFB +0x84	; 132
-1128  01F9  84          	DEFB +0x84	; 132
-1129  01FA  84          	DEFB +0x84	; 132
-1130  01FB  84          	DEFB +0x84	; 132
-1131  01FC  84          	DEFB +0x84	; 132
-1132  01FD  84          	DEFB +0x84	; 132
-1133  01FE  84          	DEFB +0x84	; 132
-1134  01FF  84          	DEFB +0x84	; 132
-1135  0200  84          	DEFB +0x84	; 132
-1136  0201  84          	DEFB +0x84	; 132
-1137  0202  84          	DEFB +0x84	; 132
-1138  0203  84          	DEFB +0x84	; 132
-1139  0204  A9          	DEFB +0xa9	; 169
-1140  0205  A9          	DEFB +0xa9	; 169
-1141  0206  A9          	DEFB +0xa9	; 169
-1142  0207  A9          	DEFB +0xa9	; 169
-1143  0208  A9          	DEFB +0xa9	; 169
-1144  0209  A9          	DEFB +0xa9	; 169
-1145  020A  A9          	DEFB +0xa9	; 169
-1146  020B  A9          	DEFB +0xa9	; 169
-1147  020C  A9          	DEFB +0xa9	; 169
-1148  020D  A9          	DEFB +0xa9	; 169
-1149  020E  84          	DEFB +0x84	; 132
-1150  020F  84          	DEFB +0x84	; 132
-1151  0210  84          	DEFB +0x84	; 132
-1152  0211  84          	DEFB +0x84	; 132
-1153  0212  A9          	DEFB +0xa9	; 169
-1154  0213  A9          	DEFB +0xa9	; 169
-1155  0214  A9          	DEFB +0xa9	; 169
-1156  0215  A9          	DEFB +0xa9	; 169
-1157  0216  A9          	DEFB +0xa9	; 169
-1158  0217  A9          	DEFB +0xa9	; 169
-1159  0218  A9          	DEFB +0xa9	; 169
-1160  0219  A9          	DEFB +0xa9	; 169
-1161  021A  A9          	DEFB +0xa9	; 169
-1162  021B  A9          	DEFB +0xa9	; 169
-1163  021C  A9          	DEFB +0xa9	; 169
-1164  021D  A9          	DEFB +0xa9	; 169
-1165  021E  A9          	DEFB +0xa9	; 169
-1166  021F  A9          	DEFB +0xa9	; 169
-1167  0220  A9          	DEFB +0xa9	; 169
-1168  0221  A9          	DEFB +0xa9	; 169
-1169  0222  A9          	DEFB +0xa9	; 169
-1170  0223  A9          	DEFB +0xa9	; 169
-1171  0224  A9          	DEFB +0xa9	; 169
-1172  0225  A9          	DEFB +0xa9	; 169
-1173  0226  A9          	DEFB +0xa9	; 169
-1174  0227  A9          	DEFB +0xa9	; 169
-1175  0228  A9          	DEFB +0xa9	; 169
-1176  0229  A9          	DEFB +0xa9	; 169
-1177  022A  84          	DEFB +0x84	; 132
-1178  022B  84          	DEFB +0x84	; 132
-1179  022C  84          	DEFB +0x84	; 132
-1180  022D  84          	DEFB +0x84	; 132
-1181  022E  A9          	DEFB +0xa9	; 169
-1182  022F  A9          	DEFB +0xa9	; 169
-1183  0230  A9          	DEFB +0xa9	; 169
-1184  0231  A9          	DEFB +0xa9	; 169
-1185  0232  A9          	DEFB +0xa9	; 169
-1186  0233  A9          	DEFB +0xa9	; 169
-1187  0234  A9          	DEFB +0xa9	; 169
-1188  0235  A9          	DEFB +0xa9	; 169
-1189  0236  A9          	DEFB +0xa9	; 169
-1190  0237  A9          	DEFB +0xa9	; 169
-1191  0238  A9          	DEFB +0xa9	; 169
-1192  0239  A9          	DEFB +0xa9	; 169
-1193  023A  A9          	DEFB +0xa9	; 169
-1194  023B  A9          	DEFB +0xa9	; 169
-1195  023C  A9          	DEFB +0xa9	; 169
-1196  023D  A9          	DEFB +0xa9	; 169
-1197  023E  A9          	DEFB +0xa9	; 169
-1198  023F  A9          	DEFB +0xa9	; 169
-1199  0240  A9          	DEFB +0xa9	; 169
-1200  0241  A9          	DEFB +0xa9	; 169
-1201  0242  A9          	DEFB +0xa9	; 169
-1202  0243  A9          	DEFB +0xa9	; 169
-1203  0244  A9          	DEFB +0xa9	; 169
-1204  0245  A9          	DEFB +0xa9	; 169
-1205  0246  A9          	DEFB +0xa9	; 169
-1206  0247  A9          	DEFB +0xa9	; 169
-1207  0248  A9          	DEFB +0xa9	; 169
-1208  0249  A9          	DEFB +0xa9	; 169
-1209  024A  A9          	DEFB +0xa9	; 169
-1210  024B  A9          	DEFB +0xa9	; 169
-1211  024C  A9          	DEFB +0xa9	; 169
-1212  024D  A9          	DEFB +0xa9	; 169
-1213  024E  A9          	DEFB +0xa9	; 169
-1214  024F  A9          	DEFB +0xa9	; 169
-1215  0250  A9          	DEFB +0xa9	; 169
-1216  0251  A9          	DEFB +0xa9	; 169
-1217  0252  A9          	DEFB +0xa9	; 169
-1218  0253  A9          	DEFB +0xa9	; 169
-1219  0254  A9          	DEFB +0xa9	; 169
-1220  0255  A9          	DEFB +0xa9	; 169
-1221  0256  A9          	DEFB +0xa9	; 169
-1222  0257  A9          	DEFB +0xa9	; 169
-1223  0258  A9          	DEFB +0xa9	; 169
-1224  0259  A9          	DEFB +0xa9	; 169
-1225  025A  A9          	DEFB +0xa9	; 169
-1226  025B  A9          	DEFB +0xa9	; 169
-1227  025C  A9          	DEFB +0xa9	; 169
-1228  025D  A9          	DEFB +0xa9	; 169
-1229  025E  A9          	DEFB +0xa9	; 169
-1230  025F  A9          	DEFB +0xa9	; 169
-1231  0260  A9          	DEFB +0xa9	; 169
-1232  0261  A9          	DEFB +0xa9	; 169
-1233  0262  A9          	DEFB +0xa9	; 169
-1234  0263  A9          	DEFB +0xa9	; 169
-1235  0264  A9          	DEFB +0xa9	; 169
-1236  0265  A9          	DEFB +0xa9	; 169
-1237  0266  A9          	DEFB +0xa9	; 169
-1238  0267  A9          	DEFB +0xa9	; 169
-1239  0268  A9          	DEFB +0xa9	; 169
-1240  0269  A9          	DEFB +0xa9	; 169
-1241  026A  A9          	DEFB +0xa9	; 169
-1242  026B  A9          	DEFB +0xa9	; 169
-1243  026C  A9          	DEFB +0xa9	; 169
-1244  026D  A9          	DEFB +0xa9	; 169
-1245  026E  A9          	DEFB +0xa9	; 169
-1246  026F  A9          	DEFB +0xa9	; 169
-1247  0270  A9          	DEFB +0xa9	; 169
-1248  0271  A9          	DEFB +0xa9	; 169
-1249  0272  A9          	DEFB +0xa9	; 169
-1250  0273  A9          	DEFB +0xa9	; 169
-1251  0274  A9          	DEFB +0xa9	; 169
-1252  0275  A9          	DEFB +0xa9	; 169
-1253  0276  A9          	DEFB +0xa9	; 169
-1254  0277  A9          	DEFB +0xa9	; 169
-1255  0278  A9          	DEFB +0xa9	; 169
-1256  0279  A9          	DEFB +0xa9	; 169
-1257  027A  A9          	DEFB +0xa9	; 169
-1258  027B  A9          	DEFB +0xa9	; 169
-1259  027C  A9          	DEFB +0xa9	; 169
-1260  027D  A9          	DEFB +0xa9	; 169
-1261  027E  A9          	DEFB +0xa9	; 169
-1262  027F  A9          	DEFB +0xa9	; 169
-1263  0280  A9          	DEFB +0xa9	; 169
-1264  0281  A9          	DEFB +0xa9	; 169
-1265  0282  A9          	DEFB +0xa9	; 169
-1266  0283  A9          	DEFB +0xa9	; 169
-1267  0284  A9          	DEFB +0xa9	; 169
-1268  0285  A9          	DEFB +0xa9	; 169
-1269  0286  A9          	DEFB +0xa9	; 169
-1270  0287  A9          	DEFB +0xa9	; 169
-1271  0288  A9          	DEFB +0xa9	; 169
-1272  0289  A9          	DEFB +0xa9	; 169
-1273  028A  A9          	DEFB +0xa9	; 169
-1274  028B  A9          	DEFB +0xa9	; 169
-1275  028C  A9          	DEFB +0xa9	; 169
-1276  028D  A9          	DEFB +0xa9	; 169
-1277  028E  84          	DEFB +0x84	; 132
-1278  028F  84          	DEFB +0x84	; 132
-1279  0290  84          	DEFB +0x84	; 132
-1280  0291  84          	DEFB +0x84	; 132
-1281  0292  84          	DEFB +0x84	; 132
-1282  0293  84          	DEFB +0x84	; 132
-1283  0294  84          	DEFB +0x84	; 132
-1284  0295  84          	DEFB +0x84	; 132
-1285  0296  84          	DEFB +0x84	; 132
-1286  0297  84          	DEFB +0x84	; 132
-1287  0298  84          	DEFB +0x84	; 132
-1288  0299  84          	DEFB +0x84	; 132
-1289  029A  A9          	DEFB +0xa9	; 169
-1290  029B  A9          	DEFB +0xa9	; 169
-1291  029C  A9          	DEFB +0xa9	; 169
-1292  029D  8C          	DEFB +0x8c	; 140
-1293  029E  8C          	DEFB +0x8c	; 140
-1294  029F  A9          	DEFB +0xa9	; 169
-1295  02A0  A9          	DEFB +0xa9	; 169
-1296  02A1  A9          	DEFB +0xa9	; 169
-1297  02A2  84          	DEFB +0x84	; 132
-1298  02A3  84          	DEFB +0x84	; 132
-1299  02A4  84          	DEFB +0x84	; 132
-1300  02A5  84          	DEFB +0x84	; 132
-1301  02A6  84          	DEFB +0x84	; 132
-1302  02A7  84          	DEFB +0x84	; 132
-1303  02A8  84          	DEFB +0x84	; 132
-1304  02A9  84          	DEFB +0x84	; 132
-1305  02AA  84          	DEFB +0x84	; 132
-1306  02AB  84          	DEFB +0x84	; 132
-1307  02AC  84          	DEFB +0x84	; 132
-1308  02AD  84          	DEFB +0x84	; 132
-1309  02AE  A3          	DEFB +0xa3	; 163
-1310  02AF  A3          	DEFB +0xa3	; 163
-1311  02B0  A4          	DEFB +0xa4	; 164
-1312  02B1  A4          	DEFB +0xa4	; 164
-1313  02B2  A9          	DEFB +0xa9	; 169
-1314  02B3  A9          	DEFB +0xa9	; 169
-1315  02B4  A9          	DEFB +0xa9	; 169
-1316  02B5  A9          	DEFB +0xa9	; 169
-1317  02B6  A9          	DEFB +0xa9	; 169
-1318  02B7  A9          	DEFB +0xa9	; 169
-1319  02B8  A9          	DEFB +0xa9	; 169
-1320  02B9  A9          	DEFB +0xa9	; 169
-1321  02BA  A9          	DEFB +0xa9	; 169
-1322  02BB  A9          	DEFB +0xa9	; 169
-1323  02BC  A9          	DEFB +0xa9	; 169
-1324  02BD  8C          	DEFB +0x8c	; 140
-1325  02BE  8C          	DEFB +0x8c	; 140
-1326  02BF  A9          	DEFB +0xa9	; 169
-1327  02C0  A9          	DEFB +0xa9	; 169
-1328  02C1  A9          	DEFB +0xa9	; 169
-1329  02C2  A9          	DEFB +0xa9	; 169
-1330  02C3  A9          	DEFB +0xa9	; 169
-1331  02C4  A9          	DEFB +0xa9	; 169
-1332  02C5  A9          	DEFB +0xa9	; 169
-1333  02C6  A9          	DEFB +0xa9	; 169
-1334  02C7  A9          	DEFB +0xa9	; 169
-1335  02C8  A9          	DEFB +0xa9	; 169
-1336  02C9  A9          	DEFB +0xa9	; 169
-1337  02CA  A2          	DEFB +0xa2	; 162
-1338  02CB  A2          	DEFB +0xa2	; 162
-1339  02CC  A3          	DEFB +0xa3	; 163
-1340  02CD  A3          	DEFB +0xa3	; 163
-1341  02CE  A3          	DEFB +0xa3	; 163
-1342  02CF  A3          	DEFB +0xa3	; 163
-1343  02D0  A4          	DEFB +0xa4	; 164
-1344  02D1  A4          	DEFB +0xa4	; 164
-1345  02D2  A9          	DEFB +0xa9	; 169
-1346  02D3  A9          	DEFB +0xa9	; 169
-1347  02D4  A9          	DEFB +0xa9	; 169
-1348  02D5  A9          	DEFB +0xa9	; 169
-1349  02D6  A9          	DEFB +0xa9	; 169
-1350  02D7  A9          	DEFB +0xa9	; 169
-1351  02D8  A9          	DEFB +0xa9	; 169
-1352  02D9  A9          	DEFB +0xa9	; 169
-1353  02DA  A9          	DEFB +0xa9	; 169
-1354  02DB  A9          	DEFB +0xa9	; 169
-1355  02DC  A9          	DEFB +0xa9	; 169
-1356  02DD  A9          	DEFB +0xa9	; 169
-1357  02DE  A9          	DEFB +0xa9	; 169
-1358  02DF  A9          	DEFB +0xa9	; 169
-1359  02E0  A9          	DEFB +0xa9	; 169
-1360  02E1  A9          	DEFB +0xa9	; 169
-1361  02E2  A9          	DEFB +0xa9	; 169
-1362  02E3  A9          	DEFB +0xa9	; 169
-1363  02E4  A9          	DEFB +0xa9	; 169
-1364  02E5  A9          	DEFB +0xa9	; 169
-1365  02E6  A9          	DEFB +0xa9	; 169
-1366  02E7  A9          	DEFB +0xa9	; 169
-1367  02E8  A9          	DEFB +0xa9	; 169
-1368  02E9  A9          	DEFB +0xa9	; 169
-1369  02EA  A2          	DEFB +0xa2	; 162
-1370  02EB  A2          	DEFB +0xa2	; 162
-1371  02EC  A3          	DEFB +0xa3	; 163
-1372  02ED  A3          	DEFB +0xa3	; 163
-1373  02EE  AF          	DEFB +0xaf	; 175
-1374  02EF  AF          	DEFB +0xaf	; 175
-1375  02F0  B0          	DEFB +0xb0	; 176
-1376  02F1  B0          	DEFB +0xb0	; 176
-1377  02F2  A9          	DEFB +0xa9	; 169
-1378  02F3  A9          	DEFB +0xa9	; 169
-1379  02F4  A9          	DEFB +0xa9	; 169
-1380  02F5  A9          	DEFB +0xa9	; 169
-1381  02F6  A9          	DEFB +0xa9	; 169
-1382  02F7  A9          	DEFB +0xa9	; 169
-1383  02F8  A9          	DEFB +0xa9	; 169
-1384  02F9  A9          	DEFB +0xa9	; 169
-1385  02FA  A9          	DEFB +0xa9	; 169
-1386  02FB  A9          	DEFB +0xa9	; 169
-1387  02FC  A9          	DEFB +0xa9	; 169
-1388  02FD  A9          	DEFB +0xa9	; 169
-1389  02FE  A9          	DEFB +0xa9	; 169
-1390  02FF  A9          	DEFB +0xa9	; 169
-1391  0300  A9          	DEFB +0xa9	; 169
-1392  0301  A9          	DEFB +0xa9	; 169
-1393  0302  A9          	DEFB +0xa9	; 169
-1394  0303  A9          	DEFB +0xa9	; 169
-1395  0304  A9          	DEFB +0xa9	; 169
-1396  0305  A9          	DEFB +0xa9	; 169
-1397  0306  A9          	DEFB +0xa9	; 169
-1398  0307  A9          	DEFB +0xa9	; 169
-1399  0308  A9          	DEFB +0xa9	; 169
-1400  0309  A9          	DEFB +0xa9	; 169
-1401  030A  AE          	DEFB +0xae	; 174
-1402  030B  AE          	DEFB +0xae	; 174
-1403  030C  AF          	DEFB +0xaf	; 175
-1404  030D  AF          	DEFB +0xaf	; 175
-1405  030E  AF          	DEFB +0xaf	; 175
-1406  030F  AF          	DEFB +0xaf	; 175
-1407  0310  B0          	DEFB +0xb0	; 176
-1408  0311  B0          	DEFB +0xb0	; 176
-1409  0312  A9          	DEFB +0xa9	; 169
-1410  0313  A9          	DEFB +0xa9	; 169
-1411  0314  A9          	DEFB +0xa9	; 169
-1412  0315  A9          	DEFB +0xa9	; 169
-1413  0316  A9          	DEFB +0xa9	; 169
-1414  0317  A9          	DEFB +0xa9	; 169
-1415  0318  A9          	DEFB +0xa9	; 169
-1416  0319  A9          	DEFB +0xa9	; 169
-1417  031A  A9          	DEFB +0xa9	; 169
-1418  031B  A9          	DEFB +0xa9	; 169
-1419  031C  A9          	DEFB +0xa9	; 169
-1420  031D  A9          	DEFB +0xa9	; 169
-1421  031E  A9          	DEFB +0xa9	; 169
-1422  031F  A9          	DEFB +0xa9	; 169
-1423  0320  A9          	DEFB +0xa9	; 169
-1424  0321  A9          	DEFB +0xa9	; 169
-1425  0322  A9          	DEFB +0xa9	; 169
-1426  0323  A9          	DEFB +0xa9	; 169
-1427  0324  A9          	DEFB +0xa9	; 169
-1428  0325  A9          	DEFB +0xa9	; 169
-1429  0326  A9          	DEFB +0xa9	; 169
-1430  0327  A9          	DEFB +0xa9	; 169
-1431  0328  A9          	DEFB +0xa9	; 169
-1432  0329  A9          	DEFB +0xa9	; 169
-1433  032A  AE          	DEFB +0xae	; 174
-1434  032B  AE          	DEFB +0xae	; 174
-1435  032C  AF          	DEFB +0xaf	; 175
-1436  032D  AF          	DEFB +0xaf	; 175
-1437  032E              _sprite_speed:
-1438  032E  00          	DEFB +0x00	; 0
-1439  032F  04          	DEFB +0x04	; 4
-1440  0330  03          	DEFB +0x03	; 3
-1441  0331  01          	DEFB +0x01	; 1
-1442  0332  04          	DEFB +0x04	; 4
-1443  0333  03          	DEFB +0x03	; 3
-1444  0334  01          	DEFB +0x01	; 1
-1445  0335  04          	DEFB +0x04	; 4
-1446  0336  03          	DEFB +0x03	; 3
-1447  0337  03          	DEFB +0x03	; 3
-1448  0338  02          	DEFB +0x02	; 2
-1449  0339  01          	DEFB +0x01	; 1
-1450  033A  03          	DEFB +0x03	; 3
-1451  033B  00          	DEFB +0x00	; 0
-1452  033C  00          	DEFB +0x00	; 0
-1453  033D  00          	DEFB +0x00	; 0
-1454  033E  02          	DEFB +0x02	; 2
-1455  033F              _hof:
-1456  033F  43 52 49    	DEFM "CRI"
-1457  0342  00          	DEFB 0x00
-1458  0343  10 27       	DEFW +0x2710
-1459  0345  47 4F 4E    	DEFM "GON"
-1460  0348  00          	DEFB 0x00
-1461  0349  28 23       	DEFW +0x2328
-1462  034B  41 4C 56    	DEFM "ALV"
-1463  034E  00          	DEFB 0x00
-1464  034F  40 1F       	DEFW +0x1f40
-1465  0351  41 42 52    	DEFM "ABR"
-1466  0354  00          	DEFB 0x00
-1467  0355  58 1B       	DEFW +0x1b58
-1468  0357  45 49 4E    	DEFM "EIN"
-1469  035A  00          	DEFB 0x00
-1470  035B  70 17       	DEFW +0x1770
-1471  035D  53 41 55    	DEFM "SAU"
-1472  0360  00          	DEFB 0x00
-1473  0361  88 13       	DEFW +0x1388
-1474  0363  46 45 4C    	DEFM "FEL"
-1475  0366  00          	DEFB 0x00
-1476  0367  A0 0F       	DEFW +0x0fa0
-1477  0369  47 4F 4E    	DEFM "GON"
-1478  036C  00          	DEFB 0x00
-1479  036D  B8 0B       	DEFW +0x0bb8
-1480  036F  41 4C 45    	DEFM "ALE"
-1481  0372  00          	DEFB 0x00
-1482  0373  D0 07       	DEFW +0x07d0
-1483  0375  43 41 4C    	DEFM "CAL"
-1484  0378  00          	DEFB 0x00
-1485  0379  E8 03       	DEFW +0x03e8
-1486  037B              _initials:
-1487  037B  41 41 41    	DEFM "AAA"
-1488  037E  00          	DEFB 0x00
-1489  037F  41 41 41    	DEFM "AAA"
-1490  0382  00          	DEFB 0x00
-1491  0383              	SECTION IGNORE
-1492  0000              
+C:/Users/cmgon/AppData/Local/Temp/zcc00004B00DFB62.asm:
+     1                          MODULE globals_c
+     2                          LINE 0, "globals.c"
+globals.c:
+                                
+     1                          ;--------------------------------------------------------
+     2                          ; File Created by SDCC : free open source ISO C Compiler
+     3                          ; Version 4.3.0 #14210 (MINGW64)
+     4                          ;--------------------------------------------------------
+     5                          ; Processed by Z88DK
+     6                          ;--------------------------------------------------------
+     7                          
+     8                          	EXTERN __divschar
+     9                          	EXTERN __divschar_callee
+    10                          	EXTERN __divsint
+    11                          	EXTERN __divsint_callee
+    12                          	EXTERN __divslong
+    13                          	EXTERN __divslong_callee
+    14                          	EXTERN __divslonglong
+    15                          	EXTERN __divslonglong_callee
+    16                          	EXTERN __divsuchar
+    17                          	EXTERN __divsuchar_callee
+    18                          	EXTERN __divuchar
+    19                          	EXTERN __divuchar_callee
+    20                          	EXTERN __divuint
+    21                          	EXTERN __divuint_callee
+    22                          	EXTERN __divulong
+    23                          	EXTERN __divulong_callee
+    24                          	EXTERN __divulonglong
+    25                          	EXTERN __divulonglong_callee
+    26                          	EXTERN __divuschar
+    27                          	EXTERN __divuschar_callee
+    28                          	EXTERN __modschar
+    29                          	EXTERN __modschar_callee
+    30                          	EXTERN __modsint
+    31                          	EXTERN __modsint_callee
+    32                          	EXTERN __modslong
+    33                          	EXTERN __modslong_callee
+    34                          	EXTERN __modslonglong
+    35                          	EXTERN __modslonglong_callee
+    36                          	EXTERN __modsuchar
+    37                          	EXTERN __modsuchar_callee
+    38                          	EXTERN __moduchar
+    39                          	EXTERN __moduchar_callee
+    40                          	EXTERN __moduint
+    41                          	EXTERN __moduint_callee
+    42                          	EXTERN __modulong
+    43                          	EXTERN __modulong_callee
+    44                          	EXTERN __modulonglong
+    45                          	EXTERN __modulonglong_callee
+    46                          	EXTERN __moduschar
+    47                          	EXTERN __moduschar_callee
+    48                          	EXTERN __mulint
+    49                          	EXTERN __mulint_callee
+    50                          	EXTERN __mullong
+    51                          	EXTERN __mullong_callee
+    52                          	EXTERN __mullonglong
+    53                          	EXTERN __mullonglong_callee
+    54                          	EXTERN __mulschar
+    55                          	EXTERN __mulschar_callee
+    56                          	EXTERN __mulsuchar
+    57                          	EXTERN __mulsuchar_callee
+    58                          	EXTERN __muluchar
+    59                          	EXTERN __muluchar_callee
+    60                          	EXTERN __muluschar
+    61                          	EXTERN __muluschar_callee
+    62                          	EXTERN __rlslonglong
+    63                          	EXTERN __rlslonglong_callee
+    64                          	EXTERN __rlulonglong
+    65                          	EXTERN __rlulonglong_callee
+    66                          	EXTERN __rrslonglong
+    67                          	EXTERN __rrslonglong_callee
+    68                          	EXTERN __rrulonglong
+    69                          	EXTERN __rrulonglong_callee
+    70                          	EXTERN ___mulsint2slong
+    71                          	EXTERN ___mulsint2slong_callee
+    72                          	EXTERN ___muluint2ulong
+    73                          	EXTERN ___muluint2ulong_callee
+    74                          	EXTERN ___sdcc_call_hl
+    75                          	EXTERN ___sdcc_call_iy
+    76                          	EXTERN ___sdcc_enter_ix
+    77                          	EXTERN banked_call
+    78                          	EXTERN _banked_ret
+    79                          	EXTERN ___fs2schar
+    80                          	EXTERN ___fs2schar_callee
+    81                          	EXTERN ___fs2sint
+    82                          	EXTERN ___fs2sint_callee
+    83                          	EXTERN ___fs2slong
+    84                          	EXTERN ___fs2slong_callee
+    85                          	EXTERN ___fs2slonglong
+    86                          	EXTERN ___fs2slonglong_callee
+    87                          	EXTERN ___fs2uchar
+    88                          	EXTERN ___fs2uchar_callee
+    89                          	EXTERN ___fs2uint
+    90                          	EXTERN ___fs2uint_callee
+    91                          	EXTERN ___fs2ulong
+    92                          	EXTERN ___fs2ulong_callee
+    93                          	EXTERN ___fs2ulonglong
+    94                          	EXTERN ___fs2ulonglong_callee
+    95                          	EXTERN ___fsadd
+    96                          	EXTERN ___fsadd_callee
+    97                          	EXTERN ___fsdiv
+    98                          	EXTERN ___fsdiv_callee
+    99                          	EXTERN ___fseq
+   100                          	EXTERN ___fseq_callee
+   101                          	EXTERN ___fsgt
+   102                          	EXTERN ___fsgt_callee
+   103                          	EXTERN ___fslt
+   104                          	EXTERN ___fslt_callee
+   105                          	EXTERN ___fsmul
+   106                          	EXTERN ___fsmul_callee
+   107                          	EXTERN ___fsneq
+   108                          	EXTERN ___fsneq_callee
+   109                          	EXTERN ___fssub
+   110                          	EXTERN ___fssub_callee
+   111                          	EXTERN ___schar2fs
+   112                          	EXTERN ___schar2fs_callee
+   113                          	EXTERN ___sint2fs
+   114                          	EXTERN ___sint2fs_callee
+   115                          	EXTERN ___slong2fs
+   116                          	EXTERN ___slong2fs_callee
+   117                          	EXTERN ___slonglong2fs
+   118                          	EXTERN ___slonglong2fs_callee
+   119                          	EXTERN ___uchar2fs
+   120                          	EXTERN ___uchar2fs_callee
+   121                          	EXTERN ___uint2fs
+   122                          	EXTERN ___uint2fs_callee
+   123                          	EXTERN ___ulong2fs
+   124                          	EXTERN ___ulong2fs_callee
+   125                          	EXTERN ___ulonglong2fs
+   126                          	EXTERN ___ulonglong2fs_callee
+   127                          	EXTERN ____sdcc_2_copy_src_mhl_dst_deix
+   128                          	EXTERN ____sdcc_2_copy_src_mhl_dst_bcix
+   129                          	EXTERN ____sdcc_4_copy_src_mhl_dst_deix
+   130                          	EXTERN ____sdcc_4_copy_src_mhl_dst_bcix
+   131                          	EXTERN ____sdcc_4_copy_src_mhl_dst_mbc
+   132                          	EXTERN ____sdcc_4_ldi_nosave_bc
+   133                          	EXTERN ____sdcc_4_ldi_save_bc
+   134                          	EXTERN ____sdcc_4_push_hlix
+   135                          	EXTERN ____sdcc_4_push_mhl
+   136                          	EXTERN ____sdcc_lib_setmem_hl
+   137                          	EXTERN ____sdcc_ll_add_de_bc_hl
+   138                          	EXTERN ____sdcc_ll_add_de_bc_hlix
+   139                          	EXTERN ____sdcc_ll_add_de_hlix_bc
+   140                          	EXTERN ____sdcc_ll_add_de_hlix_bcix
+   141                          	EXTERN ____sdcc_ll_add_deix_bc_hl
+   142                          	EXTERN ____sdcc_ll_add_deix_hlix
+   143                          	EXTERN ____sdcc_ll_add_hlix_bc_deix
+   144                          	EXTERN ____sdcc_ll_add_hlix_deix_bc
+   145                          	EXTERN ____sdcc_ll_add_hlix_deix_bcix
+   146                          	EXTERN ____sdcc_ll_asr_hlix_a
+   147                          	EXTERN ____sdcc_ll_asr_mbc_a
+   148                          	EXTERN ____sdcc_ll_copy_src_de_dst_hlix
+   149                          	EXTERN ____sdcc_ll_copy_src_de_dst_hlsp
+   150                          	EXTERN ____sdcc_ll_copy_src_deix_dst_hl
+   151                          	EXTERN ____sdcc_ll_copy_src_deix_dst_hlix
+   152                          	EXTERN ____sdcc_ll_copy_src_deixm_dst_hlsp
+   153                          	EXTERN ____sdcc_ll_copy_src_desp_dst_hlsp
+   154                          	EXTERN ____sdcc_ll_copy_src_hl_dst_de
+   155                          	EXTERN ____sdcc_ll_copy_src_hlsp_dst_de
+   156                          	EXTERN ____sdcc_ll_copy_src_hlsp_dst_deixm
+   157                          	EXTERN ____sdcc_ll_lsl_hlix_a
+   158                          	EXTERN ____sdcc_ll_lsl_mbc_a
+   159                          	EXTERN ____sdcc_ll_lsr_hlix_a
+   160                          	EXTERN ____sdcc_ll_lsr_mbc_a
+   161                          	EXTERN ____sdcc_ll_push_hlix
+   162                          	EXTERN ____sdcc_ll_push_mhl
+   163                          	EXTERN ____sdcc_ll_sub_de_bc_hl
+   164                          	EXTERN ____sdcc_ll_sub_de_bc_hlix
+   165                          	EXTERN ____sdcc_ll_sub_de_hlix_bc
+   166                          	EXTERN ____sdcc_ll_sub_de_hlix_bcix
+   167                          	EXTERN ____sdcc_ll_sub_deix_bc_hl
+   168                          	EXTERN ____sdcc_ll_sub_deix_hlix
+   169                          	EXTERN ____sdcc_ll_sub_hlix_bc_deix
+   170                          	EXTERN ____sdcc_ll_sub_hlix_deix_bc
+   171                          	EXTERN ____sdcc_ll_sub_hlix_deix_bcix
+   172                          	EXTERN ____sdcc_load_debc_deix
+   173                          	EXTERN ____sdcc_load_dehl_deix
+   174                          	EXTERN ____sdcc_load_debc_mhl
+   175                          	EXTERN ____sdcc_load_hlde_mhl
+   176                          	EXTERN ____sdcc_store_dehl_bcix
+   177                          	EXTERN ____sdcc_store_debc_hlix
+   178                          	EXTERN ____sdcc_store_debc_mhl
+   179                          	EXTERN ____sdcc_cpu_pop_ei
+   180                          	EXTERN ____sdcc_cpu_pop_ei_jp
+   181                          	EXTERN ____sdcc_cpu_push_di
+   182                          	EXTERN ____sdcc_outi
+   183                          	EXTERN ____sdcc_outi_128
+   184                          	EXTERN ____sdcc_outi_256
+   185                          	EXTERN ____sdcc_ldi
+   186                          	EXTERN ____sdcc_ldi_128
+   187                          	EXTERN ____sdcc_ldi_256
+   188                          	EXTERN ____sdcc_4_copy_srcd_hlix_dst_deix
+   189                          	EXTERN ____sdcc_4_and_src_mbc_mhl_dst_deix
+   190                          	EXTERN ____sdcc_4_or_src_mbc_mhl_dst_deix
+   191                          	EXTERN ____sdcc_4_xor_src_mbc_mhl_dst_deix
+   192                          	EXTERN ____sdcc_4_or_src_dehl_dst_bcix
+   193                          	EXTERN ____sdcc_4_xor_src_dehl_dst_bcix
+   194                          	EXTERN ____sdcc_4_and_src_dehl_dst_bcix
+   195                          	EXTERN ____sdcc_4_xor_src_mbc_mhl_dst_debc
+   196                          	EXTERN ____sdcc_4_or_src_mbc_mhl_dst_debc
+   197                          	EXTERN ____sdcc_4_and_src_mbc_mhl_dst_debc
+   198                          	EXTERN ____sdcc_4_cpl_src_mhl_dst_debc
+   199                          	EXTERN ____sdcc_4_xor_src_debc_mhl_dst_debc
+   200                          	EXTERN ____sdcc_4_or_src_debc_mhl_dst_debc
+   201                          	EXTERN ____sdcc_4_and_src_debc_mhl_dst_debc
+   202                          	EXTERN ____sdcc_4_and_src_debc_hlix_dst_debc
+   203                          	EXTERN ____sdcc_4_or_src_debc_hlix_dst_debc
+   204                          	EXTERN ____sdcc_4_xor_src_debc_hlix_dst_debc
+   205                          
+   206                          ;--------------------------------------------------------
+   207                          ; Public variables in this module
+   208                          ;--------------------------------------------------------
+   209                          	GLOBAL _fix_1
+   210                          	GLOBAL _hall_valids
+   211                          	GLOBAL _control_method
+   212                          	GLOBAL _initials
+   213                          	GLOBAL _hof
+   214                          	GLOBAL _sprite_speed
+   215                          	GLOBAL _lvl_1
+   216                          	GLOBAL _phases
+   217                          	GLOBAL _joynames
+   218                          	GLOBAL _sprite_speed_alt
+   219                          	GLOBAL _score_osd_tile
+   220                          	GLOBAL _score_osd_update_time
+   221                          	GLOBAL _score_osd_col
+   222                          	GLOBAL _score_osd_lin
+   223                          	GLOBAL _screen_ink
+   224                          	GLOBAL _screen_paper
+   225                          	GLOBAL _phase_bonus_total
+   226                          	GLOBAL _phase_angry
+   227                          	GLOBAL _phase_curr
+   228                          	GLOBAL _phase_end
+   229                          	GLOBAL _phase_coins
+   230                          	GLOBAL _phase_pop
+   231                          	GLOBAL _phase_tot
+   232                          	GLOBAL _phase_left
+   233                          	GLOBAL _phase_quota
+   234                          	GLOBAL _game_score_top
+   235                          	GLOBAL _game_menu_sel
+   236                          	GLOBAL _game_type
+   237                          	GLOBAL _game_osd
+   238                          	GLOBAL _game_bonus
+   239                          	GLOBAL _spr_water_time
+   240                          	GLOBAL _spr_water_clear
+   241                          	GLOBAL _game_time_fireball_start
+   242                          	GLOBAL _game_time_flipped
+   243                          	GLOBAL _game_lives
+   244                          	GLOBAL _game_over
+   245                          	GLOBAL _game_sound
+   246                          	GLOBAL _game_debug
+   247                          	GLOBAL _game_inmune
+   248                          	GLOBAL _game_god_mode
+   249                          	GLOBAL _game_start_phase
+   250                          	GLOBAL _game_two_player
+   251                          	GLOBAL _game_brick_tile
+   252                          	GLOBAL _game_pow
+   253                          	GLOBAL _game_ugly_fix_cnt
+   254                          	GLOBAL _game_ugly_back
+   255                          	GLOBAL _spr_count
+   256                          	GLOBAL _osd_show_time
+   257                          	GLOBAL _osd_update_time
+   258                          	GLOBAL _frame_time
+   259                          	GLOBAL _entry_time
+   260                          	GLOBAL _curr_time
+   261                          	GLOBAL _s_state
+   262                          	GLOBAL _attrib_hl
+   263                          	GLOBAL _attrib
+   264                          	GLOBAL _zx_val_asm
+   265                          	GLOBAL _enemies
+   266                          	GLOBAL _tmp_ui
+   267                          	GLOBAL _tmp_sc
+   268                          	GLOBAL _tmp_uc
+   269                          	GLOBAL _tmp1
+   270                          	GLOBAL _tmp0
+   271                          	GLOBAL _tmp
+   272                          	GLOBAL _index1
+   273                          	GLOBAL _loop_count
+   274                          	GLOBAL _sprite_lin_inc_mul
+   275                          	GLOBAL _s_col1
+   276                          	GLOBAL _s_col0
+   277                          	GLOBAL _s_lin1
+   278                          	GLOBAL _s_lin0
+   279                          	GLOBAL _s_tile1
+   280                          	GLOBAL _s_tile0
+   281                          	GLOBAL _hit_count
+   282                          	GLOBAL _tile_offset_other_player
+   283                          	GLOBAL _tile_offset
+   284                          	GLOBAL _sprite
+   285                          	GLOBAL _sprite_other_player
+   286                          	GLOBAL _index_player
+   287                          	GLOBAL _player_joy
+   288                          	GLOBAL _player_next_extra
+   289                          	GLOBAL _player_score
+   290                          	GLOBAL _sliding
+   291                          	GLOBAL _player_jump_c
+   292                          	GLOBAL _hit_col
+   293                          	GLOBAL _hit_lin
+   294                          	GLOBAL _jump_lin
+   295                          	GLOBAL _last_time
+   296                          	GLOBAL _spr_timer
+   297                          	GLOBAL _colint
+   298                          	GLOBAL _col
+   299                          	GLOBAL _lin
+   300                          	GLOBAL _tile
+   301                          	GLOBAL _state_a
+   302                          	GLOBAL _state
+   303                          	GLOBAL _class
+   304                          	GLOBAL _tbuffer
+   305                          	GLOBAL _dirs
+   306                          	GLOBAL _k2
+   307                          	GLOBAL _k1
+   308                          	GLOBAL _joyfunc2
+   309                          	GLOBAL _joyfunc1
+   310                          	GLOBAL _spec128
+   311                          ;--------------------------------------------------------
+   312                          ; Externals used
+   313                          ;--------------------------------------------------------
+   314                          	GLOBAL _in_mouse_kempston_wheel_delta
+   315                          	GLOBAL _in_mouse_kempston_wheel
+   316                          	GLOBAL _in_mouse_kempston_callee
+   317                          	GLOBAL _in_mouse_kempston
+   318                          	GLOBAL _in_mouse_kempston_setpos_callee
+   319                          	GLOBAL _in_mouse_kempston_setpos
+   320                          	GLOBAL _in_mouse_kempston_reset
+   321                          	GLOBAL _in_mouse_kempston_init
+   322                          	GLOBAL _in_mouse_amx_wheel_delta
+   323                          	GLOBAL _in_mouse_amx_wheel
+   324                          	GLOBAL _in_mouse_amx_callee
+   325                          	GLOBAL _in_mouse_amx
+   326                          	GLOBAL _in_mouse_amx_setpos_callee
+   327                          	GLOBAL _in_mouse_amx_setpos
+   328                          	GLOBAL _in_mouse_amx_reset
+   329                          	GLOBAL _in_mouse_amx_init_callee
+   330                          	GLOBAL _in_mouse_amx_init
+   331                          	GLOBAL _in_stick_sinclair2
+   332                          	GLOBAL _in_stick_sinclair1
+   333                          	GLOBAL _in_stick_kempston
+   334                          	GLOBAL _in_stick_fuller
+   335                          	GLOBAL _in_stick_cursor
+   336                          	GLOBAL _in_stick_keyboard_fastcall
+   337                          	GLOBAL _in_stick_keyboard
+   338                          	GLOBAL _in_wait_nokey
+   339                          	GLOBAL _in_wait_key
+   340                          	GLOBAL _in_test_key
+   341                          	GLOBAL _in_pause_fastcall
+   342                          	GLOBAL _in_pause
+   343                          	GLOBAL _in_key_scancode_fastcall
+   344                          	GLOBAL _in_key_scancode
+   345                          	GLOBAL _in_key_pressed_fastcall
+   346                          	GLOBAL _in_key_pressed
+   347                          	GLOBAL _in_inkey
+   348                          	GLOBAL _btiles
+   349                          ;--------------------------------------------------------
+   350                          ; special function registers
+   351                          ;--------------------------------------------------------
+   352                          ;--------------------------------------------------------
+   353                          ; ram data
+   354                          ;--------------------------------------------------------
+   355                          	SECTION bss_compiler
+   356                          _spec128:
+   357  0000  00                	DEFS 1
+   358                          _joyfunc1:
+   359  0001  0000              	DEFS 2
+   360                          _joyfunc2:
+   361  0003  0000              	DEFS 2
+   362                          _k1:
+   363  0005  0000000000000000  	DEFS 10
+              0000              
+   364                          _k2:
+   365  000f  0000000000000000  	DEFS 10
+              0000              
+   366                          _dirs:
+   367  0019  00                	DEFS 1
+   368                          _tbuffer:
+   369  001a  00000000000000    	DEFS 7
+   370                          _class:
+   371  0021  0000000000000000  	DEFS 8
+   372                          _state:
+   373  0029  0000000000000000  	DEFS 8
+   374                          _state_a:
+   375  0031  0000000000000000  	DEFS 8
+   376                          _tile:
+   377  0039  0000000000000000  	DEFS 8
+   378                          _lin:
+   379  0041  0000000000000000  	DEFS 8
+   380                          _col:
+   381  0049  0000000000000000  	DEFS 8
+   382                          _colint:
+   383  0051  0000000000000000  	DEFS 8
+   384                          _spr_timer:
+   385  0059  0000000000000000  	DEFS 16
+              0000000000000000  
+   386                          _last_time:
+   387  0069  0000000000000000  	DEFS 16
+              0000000000000000  
+   388                          _jump_lin:
+   389  0079  0000000000000000  	DEFS 8
+   390                          _hit_lin:
+   391  0081  0000              	DEFS 2
+   392                          _hit_col:
+   393  0083  0000              	DEFS 2
+   394                          _player_jump_c:
+   395  0085  0000              	DEFS 2
+   396                          _sliding:
+   397  0087  0000              	DEFS 2
+   398                          _player_score:
+   399  0089  00000000          	DEFS 4
+   400                          _player_next_extra:
+   401  008d  00000000          	DEFS 4
+   402                          _player_joy:
+   403  0091  00000000          	DEFS 4
+   404                          _index_player:
+   405  0095  00                	DEFS 1
+   406                          _sprite_other_player:
+   407  0096  00                	DEFS 1
+   408                          _sprite:
+   409  0097  00                	DEFS 1
+   410                          _tile_offset:
+   411  0098  00                	DEFS 1
+   412                          _tile_offset_other_player:
+   413  0099  00                	DEFS 1
+   414                          _hit_count:
+   415  009a  00                	DEFS 1
+   416                          _s_tile0:
+   417  009b  00                	DEFS 1
+   418                          _s_tile1:
+   419  009c  00                	DEFS 1
+   420                          _s_lin0:
+   421  009d  00                	DEFS 1
+   422                          _s_lin1:
+   423  009e  00                	DEFS 1
+   424                          _s_col0:
+   425  009f  00                	DEFS 1
+   426                          _s_col1:
+   427  00a0  00                	DEFS 1
+   428                          _sprite_lin_inc_mul:
+   429  00a1  00                	DEFS 1
+   430                          _loop_count:
+   431  00a2  0000              	DEFS 2
+   432                          _index1:
+   433  00a4  0000              	DEFS 2
+   434                          _tmp:
+   435  00a6  00                	DEFS 1
+   436                          _tmp0:
+   437  00a7  00                	DEFS 1
+   438                          _tmp1:
+   439  00a8  00                	DEFS 1
+   440                          _tmp_uc:
+   441  00a9  00                	DEFS 1
+   442                          _tmp_sc:
+   443  00aa  00                	DEFS 1
+   444                          _tmp_ui:
+   445  00ab  0000              	DEFS 2
+   446                          _enemies:
+   447  00ad  00                	DEFS 1
+   448                          _zx_val_asm:
+   449  00ae  00                	DEFS 1
+   450                          _attrib:
+   451  00af  00000000          	DEFS 4
+   452                          _attrib_hl:
+   453  00b3  00000000          	DEFS 4
+   454                          _s_state:
+   455  00b7  00                	DEFS 1
+   456                          _curr_time:
+   457  00b8  0000              	DEFS 2
+   458                          _entry_time:
+   459  00ba  0000              	DEFS 2
+   460                          _frame_time:
+   461  00bc  0000              	DEFS 2
+   462                          _osd_update_time:
+   463  00be  0000              	DEFS 2
+   464                          _osd_show_time:
+   465  00c0  0000              	DEFS 2
+   466                          _spr_count:
+   467  00c2  00                	DEFS 1
+   468                          _game_ugly_back:
+   469  00c3  00                	DEFS 1
+   470                          _game_ugly_fix_cnt:
+   471  00c4  00                	DEFS 1
+   472                          _game_pow:
+   473  00c5  00                	DEFS 1
+   474                          _game_brick_tile:
+   475  00c6  00                	DEFS 1
+   476                          _game_two_player:
+   477  00c7  00                	DEFS 1
+   478                          _game_start_phase:
+   479  00c8  00                	DEFS 1
+   480                          _game_god_mode:
+   481  00c9  00                	DEFS 1
+   482                          _game_inmune:
+   483  00ca  00                	DEFS 1
+   484                          _game_debug:
+   485  00cb  00                	DEFS 1
+   486                          _game_sound:
+   487  00cc  00                	DEFS 1
+   488                          _game_over:
+   489  00cd  00                	DEFS 1
+   490                          _game_lives:
+   491  00ce  0000              	DEFS 2
+   492                          _game_time_flipped:
+   493  00d0  0000              	DEFS 2
+   494                          _game_time_fireball_start:
+   495  00d2  0000              	DEFS 2
+   496                          _spr_water_clear:
+   497  00d4  00                	DEFS 1
+   498                          _spr_water_time:
+   499  00d5  0000              	DEFS 2
+   500                          _game_bonus:
+   501  00d7  00                	DEFS 1
+   502                          _game_osd:
+   503  00d8  00                	DEFS 1
+   504                          _game_type:
+   505  00d9  00                	DEFS 1
+   506                          _game_menu_sel:
+   507  00da  00                	DEFS 1
+   508                          _game_score_top:
+   509  00db  0000              	DEFS 2
+   510                          _phase_quota:
+   511  00dd  000000            	DEFS 3
+   512                          _phase_left:
+   513  00e0  00                	DEFS 1
+   514                          _phase_tot:
+   515  00e1  00                	DEFS 1
+   516                          _phase_pop:
+   517  00e2  00                	DEFS 1
+   518                          _phase_coins:
+   519  00e3  00                	DEFS 1
+   520                          _phase_end:
+   521  00e4  00                	DEFS 1
+   522                          _phase_curr:
+   523  00e5  00                	DEFS 1
+   524                          _phase_angry:
+   525  00e6  00                	DEFS 1
+   526                          _phase_bonus_total:
+   527  00e7  0000              	DEFS 2
+   528                          _screen_paper:
+   529  00e9  00                	DEFS 1
+   530                          _screen_ink:
+   531  00ea  00                	DEFS 1
+   532                          _score_osd_lin:
+   533  00eb  0000              	DEFS 2
+   534                          _score_osd_col:
+   535  00ed  0000              	DEFS 2
+   536                          _score_osd_update_time:
+   537  00ef  00000000          	DEFS 4
+   538                          _score_osd_tile:
+   539  00f3  00000000          	DEFS 4
+   540                          _sprite_speed_alt:
+   541  00f7  0000000000000000  	DEFS 8
+   542                          ;--------------------------------------------------------
+   543                          ; ram data
+   544                          ;--------------------------------------------------------
+   545                          
+   546                          IF 0
+   547                          
+   548                          ; .area _INITIALIZED removed by z88dk
+   549                          
+   550                          _joynames:
+   551                          	DEFS 14
+   552                          _phases:
+   553                          	DEFS 128
+   554                          _lvl_1:
+   555                          	DEFS 672
+   556                          _sprite_speed:
+   557                          	DEFS 17
+   558                          _hof:
+   559                          	DEFS 60
+   560                          _initials:
+   561                          	DEFS 8
+   562                          
+   563                          ENDIF
+   564                          
+   565                          ;--------------------------------------------------------
+   566                          ; absolute external ram data
+   567                          ;--------------------------------------------------------
+   568                          	SECTION IGNORE
+   569                          ;--------------------------------------------------------
+   570                          ; global & static initialisations
+   571                          ;--------------------------------------------------------
+   572                          	SECTION code_crt_init
+   573                          ;--------------------------------------------------------
+   574                          ; Home
+   575                          ;--------------------------------------------------------
+   576                          	SECTION IGNORE
+   577                          ;--------------------------------------------------------
+   578                          ; code
+   579                          ;--------------------------------------------------------
+   580                          	SECTION rodata_compiler
+   581                          _control_method:
+   582  0000  0000              	DEFW _in_stick_sinclair1
+   583  0002  0000              	DEFW _in_stick_sinclair2
+   584  0004  0000              	DEFW _in_stick_keyboard
+   585  0006  0000              	DEFW _in_stick_keyboard
+   586  0008  0000              	DEFW _in_stick_kempston
+   587  000a  0000              	DEFW _in_stick_cursor
+   588  000c  0000              	DEFW _in_stick_fuller
+   589                          _hall_valids:
+   590  000e  00                	DEFB 0x01
+   591  000f  4142434445464748  	DEFM "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.~ {"
+              494a4b4c4d4e4f50  
+              5152535455565758  
+              595a303132333435  
+              363738392e7e207b  
+   592  0037  00                	DEFB 0x00
+   593                          _fix_1:
+   594  0038  0000              	DEFW +0x00cc
+   595  003a  0000              	DEFW +0x00d2
+   596  003c  0000              	DEFW +0x016a
+   597  003e  0000              	DEFW +0x0174
+   598  0040  0000              	DEFW +0x0180
+   599  0042  0000              	DEFW +0x0182
+   600  0044  0000              	DEFW +0x019c
+   601  0046  0000              	DEFW +0x019e
+   602  0048  0000              	DEFW +0x020a
+   603  004a  0000              	DEFW +0x0214
+   604                          	SECTION rodata_compiler
+   605                          ___str_0:
+   606  004c  534a31            	DEFM "SJ1"
+   607  004f  00                	DEFB 0x00
+   608                          	SECTION rodata_compiler
+   609                          ___str_1:
+   610  0050  534a32            	DEFM "SJ2"
+   611  0053  00                	DEFB 0x00
+   612                          	SECTION rodata_compiler
+   613                          ___str_2:
+   614  0054  4b4231            	DEFM "KB1"
+   615  0057  00                	DEFB 0x00
+   616                          	SECTION rodata_compiler
+   617                          ___str_3:
+   618  0058  4b4232            	DEFM "KB2"
+   619  005b  00                	DEFB 0x00
+   620                          	SECTION rodata_compiler
+   621                          ___str_4:
+   622  005c  4b454d            	DEFM "KEM"
+   623  005f  00                	DEFB 0x00
+   624                          	SECTION rodata_compiler
+   625                          ___str_5:
+   626  0060  435552            	DEFM "CUR"
+   627  0063  00                	DEFB 0x00
+   628                          	SECTION rodata_compiler
+   629                          ___str_6:
+   630  0064  46554c            	DEFM "FUL"
+   631  0067  00                	DEFB 0x00
+   632                          	SECTION data_compiler
+   633                          _joynames:
+   634  0000  4c00              	DEFW ___str_0
+   635  0002  5000              	DEFW ___str_1
+   636  0004  5400              	DEFW ___str_2
+   637  0006  5800              	DEFW ___str_3
+   638  0008  5c00              	DEFW ___str_4
+   639  000a  6000              	DEFW ___str_5
+   640  000c  6400              	DEFW ___str_6
+   641                          _phases:
+   642  000e  03                	DEFB +0x03
+   643  000f  00                	DEFB +0x00
+   644  0010  00                	DEFB +0x00
+   645  0011  87                	DEFB +0x87
+   646  0012  05                	DEFB +0x05
+   647  0013  00                	DEFB +0x00
+   648  0014  00                	DEFB +0x00
+   649  0015  87                	DEFB +0x87
+   650  0016  00                	DEFB +0x00
+   651  0017  00                	DEFB +0x00
+   652  0018  00                	DEFB +0x00
+   653  0019  88                	DEFB +0x88
+   654  001a  00                	DEFB +0x00
+   655  001b  04                	DEFB +0x04
+   656  001c  00                	DEFB +0x00
+   657  001d  89                	DEFB +0x89
+   658  001e  02                	DEFB +0x02
+   659  001f  04                	DEFB +0x04
+   660  0020  00                	DEFB +0x00
+   661  0021  89                	DEFB +0x89
+   662  0022  00                	DEFB +0x00
+   663  0023  00                	DEFB +0x00
+   664  0024  04                	DEFB +0x04
+   665  0025  8a                	DEFB +0x8a
+   666  0026  00                	DEFB +0x00
+   667  0027  02                	DEFB +0x02
+   668  0028  03                	DEFB +0x03
+   669  0029  8a                	DEFB +0x8a
+   670  002a  00                	DEFB +0x00
+   671  002b  00                	DEFB +0x00
+   672  002c  00                	DEFB +0x00
+   673  002d  8b                	DEFB +0x8b
+   674  002e  04                	DEFB +0x04
+   675  002f  00                	DEFB +0x00
+   676  0030  01                	DEFB +0x01
+   677  0031  88                	DEFB +0x88
+   678  0032  00                	DEFB +0x00
+   679  0033  04                	DEFB +0x04
+   680  0034  01                	DEFB +0x01
+   681  0035  87                	DEFB +0x87
+   682  0036  00                	DEFB +0x00
+   683  0037  04                	DEFB +0x04
+   684  0038  02                	DEFB +0x02
+   685  0039  88                	DEFB +0x88
+   686  003a  00                	DEFB +0x00
+   687  003b  02                	DEFB +0x02
+   688  003c  03                	DEFB +0x03
+   689  003d  89                	DEFB +0x89
+   690  003e  00                	DEFB +0x00
+   691  003f  00                	DEFB +0x00
+   692  0040  00                	DEFB +0x00
+   693  0041  87                	DEFB +0x87
+   694  0042  08                	DEFB +0x08
+   695  0043  00                	DEFB +0x00
+   696  0044  00                	DEFB +0x00
+   697  0045  88                	DEFB +0x88
+   698  0046  00                	DEFB +0x00
+   699  0047  08                	DEFB +0x08
+   700  0048  00                	DEFB +0x00
+   701  0049  89                	DEFB +0x89
+   702  004a  00                	DEFB +0x00
+   703  004b  00                	DEFB +0x00
+   704  004c  08                	DEFB +0x08
+   705  004d  87                	DEFB +0x87
+   706  004e  04                	DEFB +0x04
+   707  004f  04                	DEFB +0x04
+   708  0050  02                	DEFB +0x02
+   709  0051  88                	DEFB +0x88
+   710  0052  00                	DEFB +0x00
+   711  0053  00                	DEFB +0x00
+   712  0054  00                	DEFB +0x00
+   713  0055  8b                	DEFB +0x8b
+   714  0056  08                	DEFB +0x08
+   715  0057  02                	DEFB +0x02
+   716  0058  00                	DEFB +0x00
+   717  0059  87                	DEFB +0x87
+   718  005a  00                	DEFB +0x00
+   719  005b  06                	DEFB +0x06
+   720  005c  03                	DEFB +0x03
+   721  005d  88                	DEFB +0x88
+   722  005e  00                	DEFB +0x00
+   723  005f  02                	DEFB +0x02
+   724  0060  04                	DEFB +0x04
+   725  0061  89                	DEFB +0x89
+   726  0062  02                	DEFB +0x02
+   727  0063  02                	DEFB +0x02
+   728  0064  06                	DEFB +0x06
+   729  0065  87                	DEFB +0x87
+   730  0066  00                	DEFB +0x00
+   731  0067  00                	DEFB +0x00
+   732  0068  00                	DEFB +0x00
+   733  0069  88                	DEFB +0x88
+   734  006a  06                	DEFB +0x06
+   735  006b  04                	DEFB +0x04
+   736  006c  00                	DEFB +0x00
+   737  006d  89                	DEFB +0x89
+   738  006e  06                	DEFB +0x06
+   739  006f  04                	DEFB +0x04
+   740  0070  02                	DEFB +0x02
+   741  0071  8b                	DEFB +0x8b
+   742  0072  06                	DEFB +0x06
+   743  0073  04                	DEFB +0x04
+   744  0074  04                	DEFB +0x04
+   745  0075  8b                	DEFB +0x8b
+   746  0076  06                	DEFB +0x06
+   747  0077  04                	DEFB +0x04
+   748  0078  06                	DEFB +0x06
+   749  0079  8b                	DEFB +0x8b
+   750  007a  00                	DEFB +0x00
+   751  007b  00                	DEFB +0x00
+   752  007c  00                	DEFB +0x00
+   753  007d  8b                	DEFB +0x8b
+   754  007e  04                	DEFB +0x04
+   755  007f  04                	DEFB +0x04
+   756  0080  04                	DEFB +0x04
+   757  0081  8b                	DEFB +0x8b
+   758  0082  08                	DEFB +0x08
+   759  0083  08                	DEFB +0x08
+   760  0084  08                	DEFB +0x08
+   761  0085  8b                	DEFB +0x8b
+   762  0086  0c                	DEFB +0x0c
+   763  0087  0c                	DEFB +0x0c
+   764  0088  0c                	DEFB +0x0c
+   765  0089  8b                	DEFB +0x8b
+   766  008a  10                	DEFB +0x10
+   767  008b  10                	DEFB +0x10
+   768  008c  10                	DEFB +0x10
+   769  008d  8b                	DEFB +0x8b
+   770                          _lvl_1:
+   771  008e  a9                	DEFB +0xa9
+   772  008f  a9                	DEFB +0xa9
+   773  0090  a9                	DEFB +0xa9
+   774  0091  a9                	DEFB +0xa9
+   775  0092  a9                	DEFB +0xa9
+   776  0093  a9                	DEFB +0xa9
+   777  0094  a9                	DEFB +0xa9
+   778  0095  a9                	DEFB +0xa9
+   779  0096  a9                	DEFB +0xa9
+   780  0097  a9                	DEFB +0xa9
+   781  0098  a9                	DEFB +0xa9
+   782  0099  a9                	DEFB +0xa9
+   783  009a  a9                	DEFB +0xa9
+   784  009b  a9                	DEFB +0xa9
+   785  009c  a9                	DEFB +0xa9
+   786  009d  a9                	DEFB +0xa9
+   787  009e  a9                	DEFB +0xa9
+   788  009f  a9                	DEFB +0xa9
+   789  00a0  a9                	DEFB +0xa9
+   790  00a1  a9                	DEFB +0xa9
+   791  00a2  a9                	DEFB +0xa9
+   792  00a3  a9                	DEFB +0xa9
+   793  00a4  a9                	DEFB +0xa9
+   794  00a5  a9                	DEFB +0xa9
+   795  00a6  a9                	DEFB +0xa9
+   796  00a7  a9                	DEFB +0xa9
+   797  00a8  a9                	DEFB +0xa9
+   798  00a9  a9                	DEFB +0xa9
+   799  00aa  a9                	DEFB +0xa9
+   800  00ab  a9                	DEFB +0xa9
+   801  00ac  a9                	DEFB +0xa9
+   802  00ad  a9                	DEFB +0xa9
+   803  00ae  a9                	DEFB +0xa9
+   804  00af  a9                	DEFB +0xa9
+   805  00b0  a9                	DEFB +0xa9
+   806  00b1  a9                	DEFB +0xa9
+   807  00b2  a9                	DEFB +0xa9
+   808  00b3  a9                	DEFB +0xa9
+   809  00b4  a9                	DEFB +0xa9
+   810  00b5  a9                	DEFB +0xa9
+   811  00b6  a9                	DEFB +0xa9
+   812  00b7  a9                	DEFB +0xa9
+   813  00b8  a9                	DEFB +0xa9
+   814  00b9  a9                	DEFB +0xa9
+   815  00ba  a9                	DEFB +0xa9
+   816  00bb  a9                	DEFB +0xa9
+   817  00bc  a9                	DEFB +0xa9
+   818  00bd  a9                	DEFB +0xa9
+   819  00be  a9                	DEFB +0xa9
+   820  00bf  a9                	DEFB +0xa9
+   821  00c0  a9                	DEFB +0xa9
+   822  00c1  a9                	DEFB +0xa9
+   823  00c2  a9                	DEFB +0xa9
+   824  00c3  a9                	DEFB +0xa9
+   825  00c4  a9                	DEFB +0xa9
+   826  00c5  a9                	DEFB +0xa9
+   827  00c6  a9                	DEFB +0xa9
+   828  00c7  a9                	DEFB +0xa9
+   829  00c8  a9                	DEFB +0xa9
+   830  00c9  a9                	DEFB +0xa9
+   831  00ca  a9                	DEFB +0xa9
+   832  00cb  a9                	DEFB +0xa9
+   833  00cc  a9                	DEFB +0xa9
+   834  00cd  a9                	DEFB +0xa9
+   835  00ce  a5                	DEFB +0xa5
+   836  00cf  a5                	DEFB +0xa5
+   837  00d0  b3                	DEFB +0xb3
+   838  00d1  b3                	DEFB +0xb3
+   839  00d2  a9                	DEFB +0xa9
+   840  00d3  a9                	DEFB +0xa9
+   841  00d4  a9                	DEFB +0xa9
+   842  00d5  a9                	DEFB +0xa9
+   843  00d6  a9                	DEFB +0xa9
+   844  00d7  a9                	DEFB +0xa9
+   845  00d8  a9                	DEFB +0xa9
+   846  00d9  a9                	DEFB +0xa9
+   847  00da  a9                	DEFB +0xa9
+   848  00db  a9                	DEFB +0xa9
+   849  00dc  a9                	DEFB +0xa9
+   850  00dd  a9                	DEFB +0xa9
+   851  00de  a9                	DEFB +0xa9
+   852  00df  a9                	DEFB +0xa9
+   853  00e0  a9                	DEFB +0xa9
+   854  00e1  a9                	DEFB +0xa9
+   855  00e2  a9                	DEFB +0xa9
+   856  00e3  a9                	DEFB +0xa9
+   857  00e4  a9                	DEFB +0xa9
+   858  00e5  a9                	DEFB +0xa9
+   859  00e6  a9                	DEFB +0xa9
+   860  00e7  a9                	DEFB +0xa9
+   861  00e8  a9                	DEFB +0xa9
+   862  00e9  a9                	DEFB +0xa9
+   863  00ea  a7                	DEFB +0xa7
+   864  00eb  a7                	DEFB +0xa7
+   865  00ec  a6                	DEFB +0xa6
+   866  00ed  a6                	DEFB +0xa6
+   867  00ee  a5                	DEFB +0xa5
+   868  00ef  a5                	DEFB +0xa5
+   869  00f0  b3                	DEFB +0xb3
+   870  00f1  b3                	DEFB +0xb3
+   871  00f2  a9                	DEFB +0xa9
+   872  00f3  a9                	DEFB +0xa9
+   873  00f4  a9                	DEFB +0xa9
+   874  00f5  a9                	DEFB +0xa9
+   875  00f6  a9                	DEFB +0xa9
+   876  00f7  a9                	DEFB +0xa9
+   877  00f8  a9                	DEFB +0xa9
+   878  00f9  a9                	DEFB +0xa9
+   879  00fa  a9                	DEFB +0xa9
+   880  00fb  a9                	DEFB +0xa9
+   881  00fc  a9                	DEFB +0xa9
+   882  00fd  a9                	DEFB +0xa9
+   883  00fe  a9                	DEFB +0xa9
+   884  00ff  a9                	DEFB +0xa9
+   885  0100  a9                	DEFB +0xa9
+   886  0101  a9                	DEFB +0xa9
+   887  0102  a9                	DEFB +0xa9
+   888  0103  a9                	DEFB +0xa9
+   889  0104  a9                	DEFB +0xa9
+   890  0105  a9                	DEFB +0xa9
+   891  0106  a9                	DEFB +0xa9
+   892  0107  a9                	DEFB +0xa9
+   893  0108  a9                	DEFB +0xa9
+   894  0109  a9                	DEFB +0xa9
+   895  010a  a7                	DEFB +0xa7
+   896  010b  a7                	DEFB +0xa7
+   897  010c  a6                	DEFB +0xa6
+   898  010d  a6                	DEFB +0xa6
+   899  010e  b1                	DEFB +0xb1
+   900  010f  b1                	DEFB +0xb1
+   901  0110  a9                	DEFB +0xa9
+   902  0111  a9                	DEFB +0xa9
+   903  0112  a9                	DEFB +0xa9
+   904  0113  a9                	DEFB +0xa9
+   905  0114  a9                	DEFB +0xa9
+   906  0115  a9                	DEFB +0xa9
+   907  0116  a9                	DEFB +0xa9
+   908  0117  a9                	DEFB +0xa9
+   909  0118  a9                	DEFB +0xa9
+   910  0119  a9                	DEFB +0xa9
+   911  011a  a9                	DEFB +0xa9
+   912  011b  a9                	DEFB +0xa9
+   913  011c  a9                	DEFB +0xa9
+   914  011d  a9                	DEFB +0xa9
+   915  011e  a9                	DEFB +0xa9
+   916  011f  a9                	DEFB +0xa9
+   917  0120  a9                	DEFB +0xa9
+   918  0121  a9                	DEFB +0xa9
+   919  0122  a9                	DEFB +0xa9
+   920  0123  a9                	DEFB +0xa9
+   921  0124  a9                	DEFB +0xa9
+   922  0125  a9                	DEFB +0xa9
+   923  0126  a9                	DEFB +0xa9
+   924  0127  a9                	DEFB +0xa9
+   925  0128  a9                	DEFB +0xa9
+   926  0129  a9                	DEFB +0xa9
+   927  012a  a9                	DEFB +0xa9
+   928  012b  a9                	DEFB +0xa9
+   929  012c  b2                	DEFB +0xb2
+   930  012d  b2                	DEFB +0xb2
+   931  012e  b1                	DEFB +0xb1
+   932  012f  b1                	DEFB +0xb1
+   933  0130  a9                	DEFB +0xa9
+   934  0131  a9                	DEFB +0xa9
+   935  0132  a9                	DEFB +0xa9
+   936  0133  a9                	DEFB +0xa9
+   937  0134  a9                	DEFB +0xa9
+   938  0135  a9                	DEFB +0xa9
+   939  0136  a9                	DEFB +0xa9
+   940  0137  a9                	DEFB +0xa9
+   941  0138  a9                	DEFB +0xa9
+   942  0139  a9                	DEFB +0xa9
+   943  013a  a9                	DEFB +0xa9
+   944  013b  a9                	DEFB +0xa9
+   945  013c  a9                	DEFB +0xa9
+   946  013d  a9                	DEFB +0xa9
+   947  013e  a9                	DEFB +0xa9
+   948  013f  a9                	DEFB +0xa9
+   949  0140  a9                	DEFB +0xa9
+   950  0141  a9                	DEFB +0xa9
+   951  0142  a9                	DEFB +0xa9
+   952  0143  a9                	DEFB +0xa9
+   953  0144  a9                	DEFB +0xa9
+   954  0145  a9                	DEFB +0xa9
+   955  0146  a9                	DEFB +0xa9
+   956  0147  a9                	DEFB +0xa9
+   957  0148  a9                	DEFB +0xa9
+   958  0149  a9                	DEFB +0xa9
+   959  014a  a9                	DEFB +0xa9
+   960  014b  a9                	DEFB +0xa9
+   961  014c  b2                	DEFB +0xb2
+   962  014d  b2                	DEFB +0xb2
+   963  014e  84                	DEFB +0x84
+   964  014f  84                	DEFB +0x84
+   965  0150  84                	DEFB +0x84
+   966  0151  84                	DEFB +0x84
+   967  0152  84                	DEFB +0x84
+   968  0153  84                	DEFB +0x84
+   969  0154  84                	DEFB +0x84
+   970  0155  84                	DEFB +0x84
+   971  0156  84                	DEFB +0x84
+   972  0157  84                	DEFB +0x84
+   973  0158  84                	DEFB +0x84
+   974  0159  84                	DEFB +0x84
+   975  015a  84                	DEFB +0x84
+   976  015b  84                	DEFB +0x84
+   977  015c  a9                	DEFB +0xa9
+   978  015d  a9                	DEFB +0xa9
+   979  015e  a9                	DEFB +0xa9
+   980  015f  a9                	DEFB +0xa9
+   981  0160  84                	DEFB +0x84
+   982  0161  84                	DEFB +0x84
+   983  0162  84                	DEFB +0x84
+   984  0163  84                	DEFB +0x84
+   985  0164  84                	DEFB +0x84
+   986  0165  84                	DEFB +0x84
+   987  0166  84                	DEFB +0x84
+   988  0167  84                	DEFB +0x84
+   989  0168  84                	DEFB +0x84
+   990  0169  84                	DEFB +0x84
+   991  016a  84                	DEFB +0x84
+   992  016b  84                	DEFB +0x84
+   993  016c  84                	DEFB +0x84
+   994  016d  84                	DEFB +0x84
+   995  016e  a9                	DEFB +0xa9
+   996  016f  a9                	DEFB +0xa9
+   997  0170  a9                	DEFB +0xa9
+   998  0171  a9                	DEFB +0xa9
+   999  0172  a9                	DEFB +0xa9
+  1000  0173  a9                	DEFB +0xa9
+  1001  0174  a9                	DEFB +0xa9
+  1002  0175  a9                	DEFB +0xa9
+  1003  0176  a9                	DEFB +0xa9
+  1004  0177  a9                	DEFB +0xa9
+  1005  0178  a9                	DEFB +0xa9
+  1006  0179  a9                	DEFB +0xa9
+  1007  017a  a9                	DEFB +0xa9
+  1008  017b  a9                	DEFB +0xa9
+  1009  017c  a9                	DEFB +0xa9
+  1010  017d  a9                	DEFB +0xa9
+  1011  017e  a9                	DEFB +0xa9
+  1012  017f  a9                	DEFB +0xa9
+  1013  0180  a9                	DEFB +0xa9
+  1014  0181  a9                	DEFB +0xa9
+  1015  0182  a9                	DEFB +0xa9
+  1016  0183  a9                	DEFB +0xa9
+  1017  0184  a9                	DEFB +0xa9
+  1018  0185  a9                	DEFB +0xa9
+  1019  0186  a9                	DEFB +0xa9
+  1020  0187  a9                	DEFB +0xa9
+  1021  0188  a9                	DEFB +0xa9
+  1022  0189  a9                	DEFB +0xa9
+  1023  018a  a9                	DEFB +0xa9
+  1024  018b  a9                	DEFB +0xa9
+  1025  018c  a9                	DEFB +0xa9
+  1026  018d  a9                	DEFB +0xa9
+  1027  018e  a9                	DEFB +0xa9
+  1028  018f  a9                	DEFB +0xa9
+  1029  0190  a9                	DEFB +0xa9
+  1030  0191  a9                	DEFB +0xa9
+  1031  0192  a9                	DEFB +0xa9
+  1032  0193  a9                	DEFB +0xa9
+  1033  0194  a9                	DEFB +0xa9
+  1034  0195  a9                	DEFB +0xa9
+  1035  0196  a9                	DEFB +0xa9
+  1036  0197  a9                	DEFB +0xa9
+  1037  0198  a9                	DEFB +0xa9
+  1038  0199  a9                	DEFB +0xa9
+  1039  019a  a9                	DEFB +0xa9
+  1040  019b  a9                	DEFB +0xa9
+  1041  019c  a9                	DEFB +0xa9
+  1042  019d  a9                	DEFB +0xa9
+  1043  019e  a9                	DEFB +0xa9
+  1044  019f  a9                	DEFB +0xa9
+  1045  01a0  a9                	DEFB +0xa9
+  1046  01a1  a9                	DEFB +0xa9
+  1047  01a2  a9                	DEFB +0xa9
+  1048  01a3  a9                	DEFB +0xa9
+  1049  01a4  a9                	DEFB +0xa9
+  1050  01a5  a9                	DEFB +0xa9
+  1051  01a6  a9                	DEFB +0xa9
+  1052  01a7  a9                	DEFB +0xa9
+  1053  01a8  a9                	DEFB +0xa9
+  1054  01a9  a9                	DEFB +0xa9
+  1055  01aa  a9                	DEFB +0xa9
+  1056  01ab  a9                	DEFB +0xa9
+  1057  01ac  a9                	DEFB +0xa9
+  1058  01ad  a9                	DEFB +0xa9
+  1059  01ae  a9                	DEFB +0xa9
+  1060  01af  a9                	DEFB +0xa9
+  1061  01b0  a9                	DEFB +0xa9
+  1062  01b1  a9                	DEFB +0xa9
+  1063  01b2  a9                	DEFB +0xa9
+  1064  01b3  a9                	DEFB +0xa9
+  1065  01b4  a9                	DEFB +0xa9
+  1066  01b5  a9                	DEFB +0xa9
+  1067  01b6  a9                	DEFB +0xa9
+  1068  01b7  a9                	DEFB +0xa9
+  1069  01b8  a9                	DEFB +0xa9
+  1070  01b9  a9                	DEFB +0xa9
+  1071  01ba  a9                	DEFB +0xa9
+  1072  01bb  a9                	DEFB +0xa9
+  1073  01bc  a9                	DEFB +0xa9
+  1074  01bd  a9                	DEFB +0xa9
+  1075  01be  a9                	DEFB +0xa9
+  1076  01bf  a9                	DEFB +0xa9
+  1077  01c0  a9                	DEFB +0xa9
+  1078  01c1  a9                	DEFB +0xa9
+  1079  01c2  a9                	DEFB +0xa9
+  1080  01c3  a9                	DEFB +0xa9
+  1081  01c4  a9                	DEFB +0xa9
+  1082  01c5  a9                	DEFB +0xa9
+  1083  01c6  a9                	DEFB +0xa9
+  1084  01c7  a9                	DEFB +0xa9
+  1085  01c8  a9                	DEFB +0xa9
+  1086  01c9  a9                	DEFB +0xa9
+  1087  01ca  a9                	DEFB +0xa9
+  1088  01cb  a9                	DEFB +0xa9
+  1089  01cc  a9                	DEFB +0xa9
+  1090  01cd  a9                	DEFB +0xa9
+  1091  01ce  a9                	DEFB +0xa9
+  1092  01cf  a9                	DEFB +0xa9
+  1093  01d0  a9                	DEFB +0xa9
+  1094  01d1  a9                	DEFB +0xa9
+  1095  01d2  a9                	DEFB +0xa9
+  1096  01d3  a9                	DEFB +0xa9
+  1097  01d4  a9                	DEFB +0xa9
+  1098  01d5  a9                	DEFB +0xa9
+  1099  01d6  a9                	DEFB +0xa9
+  1100  01d7  a9                	DEFB +0xa9
+  1101  01d8  a9                	DEFB +0xa9
+  1102  01d9  a9                	DEFB +0xa9
+  1103  01da  a9                	DEFB +0xa9
+  1104  01db  a9                	DEFB +0xa9
+  1105  01dc  a9                	DEFB +0xa9
+  1106  01dd  a9                	DEFB +0xa9
+  1107  01de  a9                	DEFB +0xa9
+  1108  01df  a9                	DEFB +0xa9
+  1109  01e0  a9                	DEFB +0xa9
+  1110  01e1  a9                	DEFB +0xa9
+  1111  01e2  a9                	DEFB +0xa9
+  1112  01e3  a9                	DEFB +0xa9
+  1113  01e4  a9                	DEFB +0xa9
+  1114  01e5  a9                	DEFB +0xa9
+  1115  01e6  a9                	DEFB +0xa9
+  1116  01e7  a9                	DEFB +0xa9
+  1117  01e8  a9                	DEFB +0xa9
+  1118  01e9  a9                	DEFB +0xa9
+  1119  01ea  a9                	DEFB +0xa9
+  1120  01eb  a9                	DEFB +0xa9
+  1121  01ec  a9                	DEFB +0xa9
+  1122  01ed  a9                	DEFB +0xa9
+  1123  01ee  a9                	DEFB +0xa9
+  1124  01ef  a9                	DEFB +0xa9
+  1125  01f0  a9                	DEFB +0xa9
+  1126  01f1  a9                	DEFB +0xa9
+  1127  01f2  a9                	DEFB +0xa9
+  1128  01f3  a9                	DEFB +0xa9
+  1129  01f4  a9                	DEFB +0xa9
+  1130  01f5  a9                	DEFB +0xa9
+  1131  01f6  a9                	DEFB +0xa9
+  1132  01f7  a9                	DEFB +0xa9
+  1133  01f8  84                	DEFB +0x84
+  1134  01f9  84                	DEFB +0x84
+  1135  01fa  84                	DEFB +0x84
+  1136  01fb  84                	DEFB +0x84
+  1137  01fc  84                	DEFB +0x84
+  1138  01fd  84                	DEFB +0x84
+  1139  01fe  84                	DEFB +0x84
+  1140  01ff  84                	DEFB +0x84
+  1141  0200  84                	DEFB +0x84
+  1142  0201  84                	DEFB +0x84
+  1143  0202  84                	DEFB +0x84
+  1144  0203  84                	DEFB +0x84
+  1145  0204  a9                	DEFB +0xa9
+  1146  0205  a9                	DEFB +0xa9
+  1147  0206  a9                	DEFB +0xa9
+  1148  0207  a9                	DEFB +0xa9
+  1149  0208  a9                	DEFB +0xa9
+  1150  0209  a9                	DEFB +0xa9
+  1151  020a  a9                	DEFB +0xa9
+  1152  020b  a9                	DEFB +0xa9
+  1153  020c  a9                	DEFB +0xa9
+  1154  020d  a9                	DEFB +0xa9
+  1155  020e  84                	DEFB +0x84
+  1156  020f  84                	DEFB +0x84
+  1157  0210  84                	DEFB +0x84
+  1158  0211  84                	DEFB +0x84
+  1159  0212  a9                	DEFB +0xa9
+  1160  0213  a9                	DEFB +0xa9
+  1161  0214  a9                	DEFB +0xa9
+  1162  0215  a9                	DEFB +0xa9
+  1163  0216  a9                	DEFB +0xa9
+  1164  0217  a9                	DEFB +0xa9
+  1165  0218  a9                	DEFB +0xa9
+  1166  0219  a9                	DEFB +0xa9
+  1167  021a  a9                	DEFB +0xa9
+  1168  021b  a9                	DEFB +0xa9
+  1169  021c  a9                	DEFB +0xa9
+  1170  021d  a9                	DEFB +0xa9
+  1171  021e  a9                	DEFB +0xa9
+  1172  021f  a9                	DEFB +0xa9
+  1173  0220  a9                	DEFB +0xa9
+  1174  0221  a9                	DEFB +0xa9
+  1175  0222  a9                	DEFB +0xa9
+  1176  0223  a9                	DEFB +0xa9
+  1177  0224  a9                	DEFB +0xa9
+  1178  0225  a9                	DEFB +0xa9
+  1179  0226  a9                	DEFB +0xa9
+  1180  0227  a9                	DEFB +0xa9
+  1181  0228  a9                	DEFB +0xa9
+  1182  0229  a9                	DEFB +0xa9
+  1183  022a  84                	DEFB +0x84
+  1184  022b  84                	DEFB +0x84
+  1185  022c  84                	DEFB +0x84
+  1186  022d  84                	DEFB +0x84
+  1187  022e  a9                	DEFB +0xa9
+  1188  022f  a9                	DEFB +0xa9
+  1189  0230  a9                	DEFB +0xa9
+  1190  0231  a9                	DEFB +0xa9
+  1191  0232  a9                	DEFB +0xa9
+  1192  0233  a9                	DEFB +0xa9
+  1193  0234  a9                	DEFB +0xa9
+  1194  0235  a9                	DEFB +0xa9
+  1195  0236  a9                	DEFB +0xa9
+  1196  0237  a9                	DEFB +0xa9
+  1197  0238  a9                	DEFB +0xa9
+  1198  0239  a9                	DEFB +0xa9
+  1199  023a  a9                	DEFB +0xa9
+  1200  023b  a9                	DEFB +0xa9
+  1201  023c  a9                	DEFB +0xa9
+  1202  023d  a9                	DEFB +0xa9
+  1203  023e  a9                	DEFB +0xa9
+  1204  023f  a9                	DEFB +0xa9
+  1205  0240  a9                	DEFB +0xa9
+  1206  0241  a9                	DEFB +0xa9
+  1207  0242  a9                	DEFB +0xa9
+  1208  0243  a9                	DEFB +0xa9
+  1209  0244  a9                	DEFB +0xa9
+  1210  0245  a9                	DEFB +0xa9
+  1211  0246  a9                	DEFB +0xa9
+  1212  0247  a9                	DEFB +0xa9
+  1213  0248  a9                	DEFB +0xa9
+  1214  0249  a9                	DEFB +0xa9
+  1215  024a  a9                	DEFB +0xa9
+  1216  024b  a9                	DEFB +0xa9
+  1217  024c  a9                	DEFB +0xa9
+  1218  024d  a9                	DEFB +0xa9
+  1219  024e  a9                	DEFB +0xa9
+  1220  024f  a9                	DEFB +0xa9
+  1221  0250  a9                	DEFB +0xa9
+  1222  0251  a9                	DEFB +0xa9
+  1223  0252  a9                	DEFB +0xa9
+  1224  0253  a9                	DEFB +0xa9
+  1225  0254  a9                	DEFB +0xa9
+  1226  0255  a9                	DEFB +0xa9
+  1227  0256  a9                	DEFB +0xa9
+  1228  0257  a9                	DEFB +0xa9
+  1229  0258  a9                	DEFB +0xa9
+  1230  0259  a9                	DEFB +0xa9
+  1231  025a  a9                	DEFB +0xa9
+  1232  025b  a9                	DEFB +0xa9
+  1233  025c  a9                	DEFB +0xa9
+  1234  025d  a9                	DEFB +0xa9
+  1235  025e  a9                	DEFB +0xa9
+  1236  025f  a9                	DEFB +0xa9
+  1237  0260  a9                	DEFB +0xa9
+  1238  0261  a9                	DEFB +0xa9
+  1239  0262  a9                	DEFB +0xa9
+  1240  0263  a9                	DEFB +0xa9
+  1241  0264  a9                	DEFB +0xa9
+  1242  0265  a9                	DEFB +0xa9
+  1243  0266  a9                	DEFB +0xa9
+  1244  0267  a9                	DEFB +0xa9
+  1245  0268  a9                	DEFB +0xa9
+  1246  0269  a9                	DEFB +0xa9
+  1247  026a  a9                	DEFB +0xa9
+  1248  026b  a9                	DEFB +0xa9
+  1249  026c  a9                	DEFB +0xa9
+  1250  026d  a9                	DEFB +0xa9
+  1251  026e  a9                	DEFB +0xa9
+  1252  026f  a9                	DEFB +0xa9
+  1253  0270  a9                	DEFB +0xa9
+  1254  0271  a9                	DEFB +0xa9
+  1255  0272  a9                	DEFB +0xa9
+  1256  0273  a9                	DEFB +0xa9
+  1257  0274  a9                	DEFB +0xa9
+  1258  0275  a9                	DEFB +0xa9
+  1259  0276  a9                	DEFB +0xa9
+  1260  0277  a9                	DEFB +0xa9
+  1261  0278  a9                	DEFB +0xa9
+  1262  0279  a9                	DEFB +0xa9
+  1263  027a  a9                	DEFB +0xa9
+  1264  027b  a9                	DEFB +0xa9
+  1265  027c  a9                	DEFB +0xa9
+  1266  027d  a9                	DEFB +0xa9
+  1267  027e  a9                	DEFB +0xa9
+  1268  027f  a9                	DEFB +0xa9
+  1269  0280  a9                	DEFB +0xa9
+  1270  0281  a9                	DEFB +0xa9
+  1271  0282  a9                	DEFB +0xa9
+  1272  0283  a9                	DEFB +0xa9
+  1273  0284  a9                	DEFB +0xa9
+  1274  0285  a9                	DEFB +0xa9
+  1275  0286  a9                	DEFB +0xa9
+  1276  0287  a9                	DEFB +0xa9
+  1277  0288  a9                	DEFB +0xa9
+  1278  0289  a9                	DEFB +0xa9
+  1279  028a  a9                	DEFB +0xa9
+  1280  028b  a9                	DEFB +0xa9
+  1281  028c  a9                	DEFB +0xa9
+  1282  028d  a9                	DEFB +0xa9
+  1283  028e  84                	DEFB +0x84
+  1284  028f  84                	DEFB +0x84
+  1285  0290  84                	DEFB +0x84
+  1286  0291  84                	DEFB +0x84
+  1287  0292  84                	DEFB +0x84
+  1288  0293  84                	DEFB +0x84
+  1289  0294  84                	DEFB +0x84
+  1290  0295  84                	DEFB +0x84
+  1291  0296  84                	DEFB +0x84
+  1292  0297  84                	DEFB +0x84
+  1293  0298  84                	DEFB +0x84
+  1294  0299  84                	DEFB +0x84
+  1295  029a  a9                	DEFB +0xa9
+  1296  029b  a9                	DEFB +0xa9
+  1297  029c  a9                	DEFB +0xa9
+  1298  029d  8c                	DEFB +0x8c
+  1299  029e  8c                	DEFB +0x8c
+  1300  029f  a9                	DEFB +0xa9
+  1301  02a0  a9                	DEFB +0xa9
+  1302  02a1  a9                	DEFB +0xa9
+  1303  02a2  84                	DEFB +0x84
+  1304  02a3  84                	DEFB +0x84
+  1305  02a4  84                	DEFB +0x84
+  1306  02a5  84                	DEFB +0x84
+  1307  02a6  84                	DEFB +0x84
+  1308  02a7  84                	DEFB +0x84
+  1309  02a8  84                	DEFB +0x84
+  1310  02a9  84                	DEFB +0x84
+  1311  02aa  84                	DEFB +0x84
+  1312  02ab  84                	DEFB +0x84
+  1313  02ac  84                	DEFB +0x84
+  1314  02ad  84                	DEFB +0x84
+  1315  02ae  a3                	DEFB +0xa3
+  1316  02af  a3                	DEFB +0xa3
+  1317  02b0  a4                	DEFB +0xa4
+  1318  02b1  a4                	DEFB +0xa4
+  1319  02b2  a9                	DEFB +0xa9
+  1320  02b3  a9                	DEFB +0xa9
+  1321  02b4  a9                	DEFB +0xa9
+  1322  02b5  a9                	DEFB +0xa9
+  1323  02b6  a9                	DEFB +0xa9
+  1324  02b7  a9                	DEFB +0xa9
+  1325  02b8  a9                	DEFB +0xa9
+  1326  02b9  a9                	DEFB +0xa9
+  1327  02ba  a9                	DEFB +0xa9
+  1328  02bb  a9                	DEFB +0xa9
+  1329  02bc  a9                	DEFB +0xa9
+  1330  02bd  8c                	DEFB +0x8c
+  1331  02be  8c                	DEFB +0x8c
+  1332  02bf  a9                	DEFB +0xa9
+  1333  02c0  a9                	DEFB +0xa9
+  1334  02c1  a9                	DEFB +0xa9
+  1335  02c2  a9                	DEFB +0xa9
+  1336  02c3  a9                	DEFB +0xa9
+  1337  02c4  a9                	DEFB +0xa9
+  1338  02c5  a9                	DEFB +0xa9
+  1339  02c6  a9                	DEFB +0xa9
+  1340  02c7  a9                	DEFB +0xa9
+  1341  02c8  a9                	DEFB +0xa9
+  1342  02c9  a9                	DEFB +0xa9
+  1343  02ca  a2                	DEFB +0xa2
+  1344  02cb  a2                	DEFB +0xa2
+  1345  02cc  a3                	DEFB +0xa3
+  1346  02cd  a3                	DEFB +0xa3
+  1347  02ce  a3                	DEFB +0xa3
+  1348  02cf  a3                	DEFB +0xa3
+  1349  02d0  a4                	DEFB +0xa4
+  1350  02d1  a4                	DEFB +0xa4
+  1351  02d2  a9                	DEFB +0xa9
+  1352  02d3  a9                	DEFB +0xa9
+  1353  02d4  a9                	DEFB +0xa9
+  1354  02d5  a9                	DEFB +0xa9
+  1355  02d6  a9                	DEFB +0xa9
+  1356  02d7  a9                	DEFB +0xa9
+  1357  02d8  a9                	DEFB +0xa9
+  1358  02d9  a9                	DEFB +0xa9
+  1359  02da  a9                	DEFB +0xa9
+  1360  02db  a9                	DEFB +0xa9
+  1361  02dc  a9                	DEFB +0xa9
+  1362  02dd  a9                	DEFB +0xa9
+  1363  02de  a9                	DEFB +0xa9
+  1364  02df  a9                	DEFB +0xa9
+  1365  02e0  a9                	DEFB +0xa9
+  1366  02e1  a9                	DEFB +0xa9
+  1367  02e2  a9                	DEFB +0xa9
+  1368  02e3  a9                	DEFB +0xa9
+  1369  02e4  a9                	DEFB +0xa9
+  1370  02e5  a9                	DEFB +0xa9
+  1371  02e6  a9                	DEFB +0xa9
+  1372  02e7  a9                	DEFB +0xa9
+  1373  02e8  a9                	DEFB +0xa9
+  1374  02e9  a9                	DEFB +0xa9
+  1375  02ea  a2                	DEFB +0xa2
+  1376  02eb  a2                	DEFB +0xa2
+  1377  02ec  a3                	DEFB +0xa3
+  1378  02ed  a3                	DEFB +0xa3
+  1379  02ee  af                	DEFB +0xaf
+  1380  02ef  af                	DEFB +0xaf
+  1381  02f0  b0                	DEFB +0xb0
+  1382  02f1  b0                	DEFB +0xb0
+  1383  02f2  a9                	DEFB +0xa9
+  1384  02f3  a9                	DEFB +0xa9
+  1385  02f4  a9                	DEFB +0xa9
+  1386  02f5  a9                	DEFB +0xa9
+  1387  02f6  a9                	DEFB +0xa9
+  1388  02f7  a9                	DEFB +0xa9
+  1389  02f8  a9                	DEFB +0xa9
+  1390  02f9  a9                	DEFB +0xa9
+  1391  02fa  a9                	DEFB +0xa9
+  1392  02fb  a9                	DEFB +0xa9
+  1393  02fc  a9                	DEFB +0xa9
+  1394  02fd  a9                	DEFB +0xa9
+  1395  02fe  a9                	DEFB +0xa9
+  1396  02ff  a9                	DEFB +0xa9
+  1397  0300  a9                	DEFB +0xa9
+  1398  0301  a9                	DEFB +0xa9
+  1399  0302  a9                	DEFB +0xa9
+  1400  0303  a9                	DEFB +0xa9
+  1401  0304  a9                	DEFB +0xa9
+  1402  0305  a9                	DEFB +0xa9
+  1403  0306  a9                	DEFB +0xa9
+  1404  0307  a9                	DEFB +0xa9
+  1405  0308  a9                	DEFB +0xa9
+  1406  0309  a9                	DEFB +0xa9
+  1407  030a  ae                	DEFB +0xae
+  1408  030b  ae                	DEFB +0xae
+  1409  030c  af                	DEFB +0xaf
+  1410  030d  af                	DEFB +0xaf
+  1411  030e  af                	DEFB +0xaf
+  1412  030f  af                	DEFB +0xaf
+  1413  0310  b0                	DEFB +0xb0
+  1414  0311  b0                	DEFB +0xb0
+  1415  0312  a9                	DEFB +0xa9
+  1416  0313  a9                	DEFB +0xa9
+  1417  0314  a9                	DEFB +0xa9
+  1418  0315  a9                	DEFB +0xa9
+  1419  0316  a9                	DEFB +0xa9
+  1420  0317  a9                	DEFB +0xa9
+  1421  0318  a9                	DEFB +0xa9
+  1422  0319  a9                	DEFB +0xa9
+  1423  031a  a9                	DEFB +0xa9
+  1424  031b  a9                	DEFB +0xa9
+  1425  031c  a9                	DEFB +0xa9
+  1426  031d  a9                	DEFB +0xa9
+  1427  031e  a9                	DEFB +0xa9
+  1428  031f  a9                	DEFB +0xa9
+  1429  0320  a9                	DEFB +0xa9
+  1430  0321  a9                	DEFB +0xa9
+  1431  0322  a9                	DEFB +0xa9
+  1432  0323  a9                	DEFB +0xa9
+  1433  0324  a9                	DEFB +0xa9
+  1434  0325  a9                	DEFB +0xa9
+  1435  0326  a9                	DEFB +0xa9
+  1436  0327  a9                	DEFB +0xa9
+  1437  0328  a9                	DEFB +0xa9
+  1438  0329  a9                	DEFB +0xa9
+  1439  032a  ae                	DEFB +0xae
+  1440  032b  ae                	DEFB +0xae
+  1441  032c  af                	DEFB +0xaf
+  1442  032d  af                	DEFB +0xaf
+  1443                          _sprite_speed:
+  1444  032e  00                	DEFB +0x00
+  1445  032f  04                	DEFB +0x04
+  1446  0330  03                	DEFB +0x03
+  1447  0331  01                	DEFB +0x01
+  1448  0332  04                	DEFB +0x04
+  1449  0333  03                	DEFB +0x03
+  1450  0334  01                	DEFB +0x01
+  1451  0335  04                	DEFB +0x04
+  1452  0336  03                	DEFB +0x03
+  1453  0337  03                	DEFB +0x03
+  1454  0338  02                	DEFB +0x02
+  1455  0339  01                	DEFB +0x01
+  1456  033a  03                	DEFB +0x03
+  1457  033b  00                	DEFB +0x00
+  1458  033c  00                	DEFB +0x00
+  1459  033d  00                	DEFB +0x00
+  1460  033e  02                	DEFB +0x02
+  1461                          _hof:
+  1462  033f  435249            	DEFM "CRI"
+  1463  0342  00                	DEFB 0x00
+  1464  0343  1027              	DEFW +0x2710
+  1465  0345  474f4e            	DEFM "GON"
+  1466  0348  00                	DEFB 0x00
+  1467  0349  2823              	DEFW +0x2328
+  1468  034b  414c56            	DEFM "ALV"
+  1469  034e  00                	DEFB 0x00
+  1470  034f  401f              	DEFW +0x1f40
+  1471  0351  414252            	DEFM "ABR"
+  1472  0354  00                	DEFB 0x00
+  1473  0355  581b              	DEFW +0x1b58
+  1474  0357  45494e            	DEFM "EIN"
+  1475  035a  00                	DEFB 0x00
+  1476  035b  7017              	DEFW +0x1770
+  1477  035d  534155            	DEFM "SAU"
+  1478  0360  00                	DEFB 0x00
+  1479  0361  8813              	DEFW +0x1388
+  1480  0363  46454c            	DEFM "FEL"
+  1481  0366  00                	DEFB 0x00
+  1482  0367  a00f              	DEFW +0x0fa0
+  1483  0369  474f4e            	DEFM "GON"
+  1484  036c  00                	DEFB 0x00
+  1485  036d  b80b              	DEFW +0x0bb8
+  1486  036f  414c45            	DEFM "ALE"
+  1487  0372  00                	DEFB 0x00
+  1488  0373  d007              	DEFW +0x07d0
+  1489  0375  43414c            	DEFM "CAL"
+  1490  0378  00                	DEFB 0x00
+  1491  0379  e803              	DEFW +0x03e8
+  1492                          _initials:
+  1493  037b  414141            	DEFM "AAA"
+  1494  037e  00                	DEFB 0x00
+  1495  037f  414141            	DEFM "AAA"
+  1496  0382  00                	DEFB 0x00
+  1497                          	SECTION IGNORE
+  1498                          

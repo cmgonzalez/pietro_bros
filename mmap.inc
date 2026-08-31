@@ -51,7 +51,8 @@ org 0xc000
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 SECTION NIRVANA_HOLE
-org 56718+(328*19)
+; NIRVANA+ hole for 18 rows: 56718 + 328*18 = 62622 ($F49E)
+org 62622
 
 defb 0    ;; control the name of the output file
 
@@ -98,6 +99,14 @@ section bss_compiler
 section bss_user
 
 SECTION BSS_END
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; NIRVANA+ reserved area (loaded separately as nirvana+.bin)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+SECTION NIRVANAP
+org 56323
+defs 9055
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; main code in 48k
